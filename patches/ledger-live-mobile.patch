@@ -1,0 +1,550 @@
+diff --git a/apps/ledger-live-mobile/.env b/apps/ledger-live-mobile/.env
+new file mode 100644
+index 00000000..17bc8904
+--- /dev/null
++++ b/apps/ledger-live-mobile/.env
+@@ -0,0 +1,2 @@
++DEMO_PORTFOLIO=true
++APP_NAME="Ledger Wallet Demo"
+diff --git a/apps/ledger-live-mobile/android/app/build.gradle b/apps/ledger-live-mobile/android/app/build.gradle
+index 538c0f20..8e867f59 100644
+--- a/apps/ledger-live-mobile/android/app/build.gradle
++++ b/apps/ledger-live-mobile/android/app/build.gradle
+@@ -123 +123 @@ android {
+-    namespace "com.ledger.live"
++    namespace "com.ledger.live.demo"
+@@ -134 +134 @@ android {
+-        applicationId project.hasProperty('APP_IDENTIFIER') ? APP_IDENTIFIER : "com.ledger.live"
++        applicationId project.hasProperty('APP_IDENTIFIER') ? APP_IDENTIFIER : "com.ledger.live.demo"
+@@ -140 +140 @@ android {
+-        resValue "string", "build_config_package", "com.ledger.live"
++        resValue "string", "build_config_package", "com.ledger.live.demo"
+diff --git a/apps/ledger-live-mobile/android/app/google-services.json b/apps/ledger-live-mobile/android/app/google-services.json
+index 8694913c..80fdd57a 100644
+--- a/apps/ledger-live-mobile/android/app/google-services.json
++++ b/apps/ledger-live-mobile/android/app/google-services.json
+@@ -13 +13 @@
+-          "package_name": "com.ledger.live.debug"
++          "package_name": "com.ledger.live.demo.debug"
+@@ -30 +30 @@
+-}
+\ No newline at end of file
++}
+diff --git a/apps/ledger-live-mobile/src/components/RootNavigator/index.tsx b/apps/ledger-live-mobile/src/components/RootNavigator/index.tsx
+index dc3d930f..819c793c 100644
+--- a/apps/ledger-live-mobile/src/components/RootNavigator/index.tsx
++++ b/apps/ledger-live-mobile/src/components/RootNavigator/index.tsx
+@@ -20 +20,3 @@ export default function RootNavigator() {
+-  const goToOnboarding = !hasCompletedOnboarding && !Config.SKIP_ONBOARDING;
++  // Demo wallet starts directly on Ledger's native wallet home.
++  const goToOnboarding =
++    !Config.DEMO_PORTFOLIO && !hasCompletedOnboarding && !Config.SKIP_ONBOARDING;
+diff --git a/apps/ledger-live-mobile/src/locales/en/common.json b/apps/ledger-live-mobile/src/locales/en/common.json
+index 5ef61459..dda0ebc8 100644
+--- a/apps/ledger-live-mobile/src/locales/en/common.json
++++ b/apps/ledger-live-mobile/src/locales/en/common.json
+@@ -2085 +2085 @@
+-      "removeAccount": "Remove account from portfolio"
++      "removeAccount": "Remove account from wallet"
+@@ -2096 +2096 @@
+-      "description": "The assets linked to this account will no longer be visible in your portfolio. Your assets on the blockchain remain unaffected.",
++      "description": "The assets linked to this account will no longer be visible in your wallet. Your assets on the blockchain remain unaffected.",
+@@ -2731 +2731 @@
+-      "cta": "View your portfolio",
++      "cta": "View your wallet",
+@@ -2779 +2779 @@
+-      "title": "Smarter portfolio management. Clearer paths to growth"
++      "title": "Smarter wallet management. Clearer paths to growth"
+@@ -2787 +2787 @@
+-      "subTitle": "See profit and loss on every asset, across your portfolio and analytics page."
++      "subTitle": "See profit and loss on every asset, across your wallet and analytics page."
+@@ -2902 +2902 @@
+-        "timeToExplore": "Time to explore your portfolio.",
++        "timeToExplore": "Time to explore your wallet.",
+@@ -2966 +2966 @@
+-      "description": "Keep your balance and portfolio in sync when switching phones or using a computer.",
++      "description": "Keep your balance and wallet in sync when switching phones or using a computer.",
+@@ -3647 +3647 @@
+-      "desc": "Install apps on your device and manage your portfolio",
++      "desc": "Install apps on your device and manage your wallet",
+@@ -3932 +3932 @@
+-      "description": "Keep your portfolio up to date when switching phones or using a computer",
++      "description": "Keep your wallet up to date when switching phones or using a computer",
+@@ -4121 +4121 @@
+-      "upToDate": "Portfolio up to date",
++      "upToDate": "Wallet up to date",
+@@ -4501 +4501 @@
+-        "title": "Remove account from the Portfolio",
++        "title": "Remove account from the Wallet",
+@@ -4854 +4854 @@
+-      "walletSyncDescription": "Keep your portfolio up to date when switching computers or use a phone",
++      "walletSyncDescription": "Keep your wallet up to date when switching computers or use a phone",
+@@ -5704 +5704 @@
+-        "description": "Local cards appear on Portfolio (and other locations) without Braze. They persist until you dismiss them or clear here.",
++        "description": "Local cards appear on Wallet (and other locations) without Braze. They persist until you dismiss them or clear here.",
+@@ -5706 +5706 @@
+-        "addSampleBannerDesc": "Add a sample hero banner on Portfolio.",
++        "addSampleBannerDesc": "Add a sample hero banner on Wallet.",
+@@ -5719 +5719 @@
+-          "description": "Create raw Braze-like cards, process them through the generic awareness modal parser, then return to Portfolio to view the drawer.",
++          "description": "Create raw Braze-like cards, process them through the generic awareness modal parser, then return to Wallet to view the drawer.",
+@@ -5749 +5749 @@
+-          "openCurrentDesc": "Set the drawer state for this campaign. Return to Portfolio to view it.",
++          "openCurrentDesc": "Set the drawer state for this campaign. Return to Wallet to view it.",
+@@ -5753 +5753 @@
+-          "existingDescription": "Tap a campaign to set it as the drawer to open, then return to Portfolio.",
++          "existingDescription": "Tap a campaign to set it as the drawer to open, then return to Wallet.",
+@@ -7060,2 +7060,2 @@
+-    "added_one": "Account added to your portfolio",
+-    "added_other": "{{count}} Accounts added to your portfolio",
++    "added_one": "Account added to your wallet",
++    "added_other": "{{count}} Accounts added to your wallet",
+@@ -7070 +7070 @@
+-        "title": "Accounts already in the Portfolio ({{length}})"
++        "title": "Accounts already in the Wallet ({{length}})"
+@@ -11022 +11022 @@
+-        "description": "Your portfolio performance broken down into estimated unrealised and realised return.",
++        "description": "Your wallet performance broken down into estimated unrealised and realised return.",
+@@ -11307 +11307 @@
+-      "viewWallet": "Explore my portfolio",
++      "viewWallet": "Explore my wallet",
+@@ -11333 +11333 @@
+-          "description": "See what’s new in your portfolio and how to get around."
++          "description": "See what’s new in your wallet and how to get around."
+@@ -11559 +11559 @@
+-    "subTitle": "With your consent, we’ll collect usage data to improve features and fix bugs. We won’t track your assets or portfolio details.",
++    "subTitle": "With your consent, we’ll collect usage data to improve features and fix bugs. We won’t track your assets or wallet details.",
+@@ -11586 +11586 @@
+-            "balance": "Your portfolio.",
++            "balance": "Your wallet.",
+@@ -11665 +11665 @@
+-      "description": "Keep your portfolio up to date",
++      "description": "Keep your wallet up to date",
+@@ -11690 +11690 @@
+-        "descriptionModal": "Keep your portfolio up to date when switching phones or use a computer — all secured by your Ledger device.",
++        "descriptionModal": "Keep your wallet up to date when switching phones or use a computer — all secured by your Ledger device.",
+@@ -11712 +11712 @@
+-        "description": "From now on, your portfolio will automatically stay sync across all your devices."
++        "description": "From now on, your wallet will automatically stay sync across all your devices."
+@@ -11721 +11721 @@
+-        "desc": "Keep your portfolio up to date when switching computers or use a phone"
++        "desc": "Keep your wallet up to date when switching computers or use a phone"
+@@ -12073 +12073 @@
+-      "title": "This asset is hidden from your portfolio.",
++      "title": "This asset is hidden from your wallet.",
+@@ -12091,2 +12091,2 @@
+-      "hideFromPortfolio": "Hide from portfolio",
+-      "showInPortfolio": "Show in portfolio"
++      "hideFromPortfolio": "Hide from wallet",
++      "showInPortfolio": "Show in wallet"
+@@ -13218 +13218 @@
+-        "cancelAlert": "You can reject individual accounts on your device. Cancelling all will stop adding any accounts to your portfolio.",
++        "cancelAlert": "You can reject individual accounts on your device. Cancelling all will stop adding any accounts to your wallet.",
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioEditor.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioEditor.tsx
+new file mode 100644
+index 00000000..37b6dd2e
+--- /dev/null
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioEditor.tsx
+@@ -0,0 +1,180 @@
++import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
++import {
++  Alert,
++  Modal,
++  Pressable,
++  ScrollView,
++  StyleSheet,
++  Text,
++  TextInput,
++  View,
++} from "react-native";
++import AsyncStorage from "@react-native-async-storage/async-storage";
++import {
++  DEMO_PORTFOLIO_DEFAULTS,
++  type DemoPortfolioData,
++  setDemoPortfolioSnapshot,
++  useDemoPortfolioData,
++} from "./demoPortfolioStore";
++
++const STORAGE_KEY = "ledger.demo-wallet.v1";
++export type DemoPortfolioEditorHandle = { openEditor: () => void };
++
++const DemoPortfolioEditor = forwardRef<DemoPortfolioEditorHandle>(
++  function DemoPortfolioEditor(_props, ref) {
++    const data = useDemoPortfolioData();
++    const [draft, setDraft] = useState<DemoPortfolioData>(data);
++    const [visible, setVisible] = useState(false);
++
++    useEffect(() => {
++      let mounted = true;
++      AsyncStorage.getItem(STORAGE_KEY)
++        .then(raw => {
++          if (!mounted || !raw) return;
++          try {
++            const stored = JSON.parse(raw) as DemoPortfolioData;
++            if (
++              Array.isArray(stored.balances) &&
++              stored.balances.length === DEMO_PORTFOLIO_DEFAULTS.balances.length
++            ) {
++              setDemoPortfolioSnapshot(stored);
++              setDraft(stored);
++            }
++          } catch {
++            // Ignore malformed demo data and retain the defaults.
++          }
++        })
++        .catch(() => undefined);
++      return () => {
++        mounted = false;
++      };
++    }, []);
++
++    const openEditor = useCallback(() => {
++      setDraft(data);
++      setVisible(true);
++    }, [data]);
++    useImperativeHandle(ref, () => ({ openEditor }), [openEditor]);
++
++    const save = useCallback(async () => {
++      const invalid = draft.balances.some(
++        asset => !Number.isFinite(Number(asset.amount)) || Number(asset.amount) < 0,
++      );
++      if (invalid) {
++        Alert.alert("Invalid amount", "Enter a non-negative number for each asset.");
++        return;
++      }
++      setDemoPortfolioSnapshot(draft);
++      try {
++        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
++        setVisible(false);
++      } catch {
++        Alert.alert("Could not save", "Local storage is unavailable. Your edits remain on screen.");
++      }
++    }, [draft]);
++
++    const reset = useCallback(async () => {
++      setDemoPortfolioSnapshot(DEMO_PORTFOLIO_DEFAULTS);
++      setDraft(DEMO_PORTFOLIO_DEFAULTS);
++      try {
++        await AsyncStorage.removeItem(STORAGE_KEY);
++      } catch {
++        Alert.alert("Could not reset", "Local storage is unavailable.");
++      }
++    }, []);
++
++    return (
++      <Modal visible={visible} animationType="slide" onRequestClose={() => setVisible(false)}>
++        <ScrollView style={styles.editor} contentContainerStyle={styles.editorContent}>
++          <Text style={styles.editorTitle}>Edit demo wallet</Text>
++          <Text style={styles.editorNote}>
++            Local display data only. No account or wallet is connected.
++          </Text>
++          <Text style={styles.fieldLabel}>ACCOUNT NAME</Text>
++          <TextInput
++            value={draft.accountName}
++            onChangeText={value => setDraft(current => ({ ...current, accountName: value }))}
++            style={styles.input}
++            placeholderTextColor="#777"
++          />
++          <Text style={styles.fieldLabel}>WALLET LABEL</Text>
++          <TextInput
++            value={draft.username}
++            onChangeText={value => setDraft(current => ({ ...current, username: value }))}
++            style={styles.input}
++            placeholderTextColor="#777"
++          />
++          <Text style={styles.fieldLabel}>ASSET QUANTITIES</Text>
++          {draft.balances.map((asset, index) => (
++            <View key={asset.symbol} style={styles.inputRow}>
++              <Text style={styles.inputSymbol}>{asset.symbol}</Text>
++              <TextInput
++                value={asset.amount}
++                onChangeText={value =>
++                  setDraft(current => ({
++                    ...current,
++                    balances: current.balances.map((item, itemIndex) =>
++                      itemIndex === index ? { ...item, amount: value } : item,
++                    ),
++                  }))
++                }
++                keyboardType="decimal-pad"
++                style={[styles.input, styles.amountInput]}
++                accessibilityLabel={`${asset.name} demo amount`}
++              />
++            </View>
++          ))}
++          <Pressable onPress={save} style={styles.saveButton}>
++            <Text style={styles.saveText}>Save locally</Text>
++          </Pressable>
++          <Pressable onPress={reset} style={styles.resetButton}>
++            <Text style={styles.resetText}>Reset sample balances</Text>
++          </Pressable>
++          <Pressable onPress={() => setVisible(false)} style={styles.cancelButton}>
++            <Text style={styles.cancelText}>Cancel</Text>
++          </Pressable>
++        </ScrollView>
++      </Modal>
++    );
++  },
++);
++
++export default DemoPortfolioEditor;
++
++const styles = StyleSheet.create({
++  editor: { flex: 1, backgroundColor: "#111113" },
++  editorContent: { padding: 24, paddingTop: 62, paddingBottom: 40 },
++  editorTitle: { color: "#fff", fontSize: 28, fontWeight: "700" },
++  editorNote: { color: "#aaaab0", fontSize: 13, marginTop: 8, marginBottom: 28, lineHeight: 19 },
++  fieldLabel: {
++    color: "#aaaab0",
++    fontSize: 11,
++    fontWeight: "700",
++    letterSpacing: 1,
++    marginTop: 16,
++    marginBottom: 8,
++  },
++  input: {
++    color: "#fff",
++    backgroundColor: "#252529",
++    paddingHorizontal: 14,
++    paddingVertical: 12,
++    borderRadius: 12,
++    fontSize: 16,
++  },
++  inputRow: { flexDirection: "row", alignItems: "center", marginTop: 8 },
++  inputSymbol: { width: 56, color: "#fff", fontWeight: "700" },
++  amountInput: { flex: 1 },
++  saveButton: {
++    backgroundColor: "#b7ff3c",
++    borderRadius: 14,
++    alignItems: "center",
++    paddingVertical: 16,
++    marginTop: 30,
++  },
++  saveText: { color: "#111", fontWeight: "700", fontSize: 16 },
++  resetButton: { alignItems: "center", paddingVertical: 16, marginTop: 8 },
++  resetText: { color: "#b7ff3c", fontWeight: "600" },
++  cancelButton: { alignItems: "center", paddingVertical: 12 },
++  cancelText: { color: "#aaaab0" },
++});
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx
+new file mode 100644
+index 00000000..658ac236
+--- /dev/null
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx
+@@ -0,0 +1,86 @@
++import React, { useMemo } from "react";
++import { Box, Text } from "@ledgerhq/lumen-ui-rnative";
++import { useTheme } from "@ledgerhq/lumen-ui-rnative/styles";
++import { getDemoPortfolioTotal, useDemoPortfolioData } from "./demoPortfolioStore";
++
++const money = (value: number) =>
++  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
++
++/** Local-only sample holdings displayed within Ledger's native portfolio flow. */
++export default function DemoPortfolioSection() {
++  const data = useDemoPortfolioData();
++  const { theme } = useTheme();
++  const total = useMemo(() => getDemoPortfolioTotal(data), [data]);
++
++  return (
++    <Box
++      testID="local-demo-portfolio"
++      style={{ backgroundColor: theme.colors.bg.mutedTransparent, borderRadius: 24, padding: 16 }}
++      lx={{ marginHorizontal: "s16", marginTop: "s16", marginBottom: "s20", gap: "s12" }}
++    >
++      <Box lx={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
++        <Box lx={{ gap: "s4" }}>
++          <Text
++            typography="body2"
++            lx={{ color: "base" }}
++            style={{ fontWeight: "700", letterSpacing: 1 }}
++          >
++            WALLET · LOCAL DEMO
++          </Text>
++          <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
++            {data.accountName}
++          </Text>
++        </Box>
++        <Text typography="body2" lx={{ color: "base" }}>
++          {data.username}
++        </Text>
++      </Box>
++      <Box lx={{ gap: "s4" }}>
++        <Text typography="heading1SemiBold" lx={{ color: "base" }}>
++          {money(total)}
++        </Text>
++        <Text typography="body2" lx={{ color: "base" }}>
++          Sample values · stored on this device
++        </Text>
++      </Box>
++      <Box lx={{ gap: "s8" }}>
++        {data.balances.map(asset => (
++          <Box
++            key={asset.symbol}
++            lx={{ flexDirection: "row", alignItems: "center", gap: "s12", minHeight: "s48" }}
++          >
++            <Box
++              style={{ backgroundColor: theme.colors.bg.mutedTransparentPressed }}
++              lx={{
++                width: "s32",
++                height: "s32",
++                borderRadius: "full",
++                alignItems: "center",
++                justifyContent: "center",
++              }}
++            >
++              <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "700" }}>
++                {asset.symbol.slice(0, 1)}
++              </Text>
++            </Box>
++            <Box lx={{ flex: 1, gap: "s2" }}>
++              <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
++                {asset.name}
++              </Text>
++              <Text typography="body2" lx={{ color: "base" }}>
++                {asset.amount} {asset.symbol}
++              </Text>
++            </Box>
++            <Text
++              typography="body2"
++              lx={{ color: "base", textAlign: "right" }}
++              style={{ fontWeight: "600" }}
++            >
++              {money(Number(asset.amount || 0) * asset.price)}
++            </Text>
++          </Box>
++        ))}
++      </Box>
++    </Box>
++  );
++}
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts
+index cafed56c..164a8cba 100644
+--- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts
+@@ -1,0 +2,2 @@ import { useMemo } from "react";
++import Config from "react-native-config";
++import { getDemoPortfolioTotal, useDemoPortfolioData } from "../demoPortfolioStore";
+@@ -19,0 +22,2 @@ export const usePortfolioBalanceSectionViewModel = ({
++  const demoPortfolio = useDemoPortfolioData();
++  const isDemoPortfolio = Config.DEMO_PORTFOLIO === "true";
+@@ -55,0 +60 @@ export const usePortfolioBalanceSectionViewModel = ({
++    if (isDemoPortfolio) return "normal";
+@@ -63 +68 @@ export const usePortfolioBalanceSectionViewModel = ({
+-  }, [isReadOnlyMode, showAssets]);
++  }, [isDemoPortfolio, isReadOnlyMode, showAssets]);
+@@ -69 +74 @@ export const usePortfolioBalanceSectionViewModel = ({
+-    balance: displayedBalance,
++    balance: isDemoPortfolio ? getDemoPortfolioTotal(demoPortfolio) : displayedBalance,
+@@ -72,3 +77,3 @@ export const usePortfolioBalanceSectionViewModel = ({
+-    isBalanceAvailable: balanceAvailable,
+-    isAnalyticPillVisible,
+-    isLoading: effectiveIsLoading,
++    isBalanceAvailable: isDemoPortfolio || balanceAvailable,
++    isAnalyticPillVisible: isDemoPortfolio ? false : isAnalyticPillVisible,
++    isLoading: isDemoPortfolio ? false : effectiveIsLoading,
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/demoPortfolioStore.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/demoPortfolioStore.ts
+new file mode 100644
+index 00000000..f488b972
+--- /dev/null
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/demoPortfolioStore.ts
+@@ -0,0 +1,49 @@
++import { useSyncExternalStore } from "react";
++
++export type DemoHolding = { symbol: string; name: string; amount: string; price: number };
++export type DemoPortfolioData = { accountName: string; username: string; balances: DemoHolding[] };
++
++export const DEMO_PORTFOLIO_DEFAULTS: DemoPortfolioData = {
++  accountName: "Account 1",
++  username: "My wallet",
++  balances: [
++    { symbol: "BTC", name: "Bitcoin", amount: "0.042", price: 68400 },
++    { symbol: "ETH", name: "Ethereum", amount: "1.25", price: 3580 },
++    { symbol: "BASE", name: "Ethereum on Base", amount: "0.8", price: 3580 },
++    { symbol: "POL", name: "Polygon", amount: "175", price: 0.55 },
++    { symbol: "SOL", name: "Solana", amount: "18", price: 172 },
++    { symbol: "SUI", name: "Sui", amount: "65", price: 1.25 },
++    { symbol: "USDC", name: "USD Coin", amount: "250", price: 1 },
++  ],
++};
++
++const listeners = new Set<() => void>();
++let snapshot = DEMO_PORTFOLIO_DEFAULTS;
++
++export function subscribeDemoPortfolio(listener: () => void) {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function getDemoPortfolioSnapshot() {
++  return snapshot;
++}
++
++export function setDemoPortfolioSnapshot(value: DemoPortfolioData) {
++  snapshot = value;
++  listeners.forEach(listener => listener());
++}
++
++export function useDemoPortfolioData() {
++  return useSyncExternalStore(
++    subscribeDemoPortfolio,
++    getDemoPortfolioSnapshot,
++    getDemoPortfolioSnapshot,
++  );
++}
++
++export function getDemoPortfolioTotal(data: DemoPortfolioData) {
++  return data.balances.reduce((sum, asset) => sum + Number(asset.amount || 0) * asset.price, 0);
++}
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
+index 93e24b38..f824ca75 100644
+--- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
+@@ -2 +2 @@ import { TrackScreen } from "@shared/analytics-react";
+-import React, { useMemo } from "react";
++import React, { useEffect, useMemo, useRef } from "react";
+@@ -40,0 +41,4 @@ import { Box } from "@ledgerhq/native-ui";
++import DemoPortfolioSection from "../../components/DemoPortfolioSection";
++import DemoPortfolioEditor, {
++  DemoPortfolioEditorHandle,
++} from "../../components/DemoPortfolioEditor";
+@@ -63,0 +68,16 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++  const demoEditor = useRef<DemoPortfolioEditorHandle>(null);
++  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const beginPortfolioHold = () => {
++    if (holdTimer.current) clearTimeout(holdTimer.current);
++    holdTimer.current = setTimeout(() => demoEditor.current?.openEditor(), 2_000);
++  };
++  const endPortfolioHold = () => {
++    if (holdTimer.current) clearTimeout(holdTimer.current);
++    holdTimer.current = null;
++  };
++  useEffect(
++    () => () => {
++      if (holdTimer.current) clearTimeout(holdTimer.current);
++    },
++    [],
++  );
+@@ -100,0 +121 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++    sections.push(<DemoPortfolioSection key="localDemoPortfolio" />);
+@@ -152 +173,7 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
+-      <Animated.View testID="portfolio-screen" style={{ flex: 1 }}>
++      <Animated.View
++        testID="portfolio-screen"
++        style={{ flex: 1 }}
++        onTouchStart={beginPortfolioHold}
++        onTouchEnd={endPortfolioHold}
++        onTouchCancel={endPortfolioHold}
++      >
+@@ -164,0 +192 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++      <DemoPortfolioEditor ref={demoEditor} />
+diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
+index cef5b07e..ed126249 100644
+--- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
++++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
+@@ -1,0 +2 @@ import { useCallback, useEffect } from "react";
++import Config from "react-native-config";
+@@ -73,0 +75 @@ const usePortfolioViewModel = (navigation: {
++    Config.DEMO_PORTFOLIO === "true" ||

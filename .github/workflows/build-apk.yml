@@ -11,15 +11,30 @@ permissions:
   contents: write
 
 env:
-  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8
 
 jobs:
   build:
-    name: Assemble debug APK
+    name: Assemble Ledger Live Mobile debug APK
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out source and Ledger Live
         uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: vendor/ledger-live/.nvmrc
+          cache: pnpm
+          cache-dependency-path: vendor/ledger-live/pnpm-lock.yaml
 
       - name: Set up Java
         uses: actions/setup-java@v6
@@ -32,30 +47,49 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android build packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" "ndk;28.0.12674087"
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+      - name: Apply local Ledger wallet integration
+        run: tools/prepare-ledger-live.sh
+
+      - name: Install Ledger Live workspace dependencies
+        working-directory: vendor/ledger-live
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Ledger Mobile workspace packages
+        working-directory: vendor/ledger-live
+        run: pnpm run build:llm:deps
+
+      - name: Build Ledger Live Mobile debug APK
+        env:
+          ANDROID_BUNDLE_IN_DEBUG: "true"
+        run: ./gradlew --no-daemon assembleDebug -PreactNativeArchitectures=arm64-v8a
+
+      - name: Verify install identity differs from the old app
+        run: |
+          apk="vendor/ledger-live/apps/ledger-live-mobile/android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk"
+          package="$($ANDROID_HOME/build-tools/36.0.0/aapt dump badging "$apk" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p")"
+          test "$package" = "com.ledger.live.demo.debug"
+          echo "Verified install ID: $package"
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: Phantom-debug-${{ github.run_number }}
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Ledger-demo-debug-${{ github.run_number }}
+          path: vendor/ledger-live/apps/ledger-live-mobile/android/app/build/outputs/apk/debug/*arm64-v8a-debug.apk
           if-no-files-found: error
           retention-days: 14
 
-      # Keep a direct Git download path as well as the expiring Actions artifact.
       - name: Add APK to the same branch for direct retrieval
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p apk
           rm -f apk/*debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk apk/Phantom-debug.apk
+          cp vendor/ledger-live/apps/ledger-live-mobile/android/app/build/outputs/apk/debug/*arm64-v8a-debug.apk apk/Ledger-demo-debug.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A apk
           if ! git diff --cached --quiet; then
-            git commit -m "Attach debug APK [skip ci]"
+            git commit -m "Attach Ledger debug APK [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

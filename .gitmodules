@@ -1,0 +1,5 @@
+[submodule "vendor/ledger-live"]
+	path = vendor/ledger-live
+	url = https://github.com/ledgerhq/ledger-live.git
+	branch = develop
+	shallow = true
