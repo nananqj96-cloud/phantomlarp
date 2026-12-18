@@ -70,7 +70,7 @@ public class HomeFragment extends Fragment {
         tokensTab = view.findViewById(R.id.tokens_tab);
         collectionTab = view.findViewById(R.id.collection_tab);
         tokensContentContainer = view.findViewById(R.id.tokens_content_container);
-        addDemoAssetRow("Base", "BASE", R.drawable.ic_base, R.id.assestBase, 2);
+        addDemoAssetRow("Ethereum on Base", "ETH (Base)", R.drawable.ic_base, R.id.assestBase, 2);
         addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
 
@@ -238,6 +238,29 @@ public class HomeFragment extends Fragment {
         if (account != null) account.setText(prefs.getAccountName());
         if (welcome != null) welcome.setText("Welcome,\n" + prefs.getWelcomeName());
         updateBalanceVisibility();
+        updateMarketStatus(root, prefs);
+        MarketPrices.refresh(requireContext(), () -> {
+            if (isAdded() && getView() != null) {
+                WalletPrefs refreshed = new WalletPrefs(requireContext());
+                updateBalanceVisibility();
+                updateMarketStatus(getView(), refreshed);
+            }
+        });
+    }
+
+    private void updateMarketStatus(View root, WalletPrefs prefs) {
+        TextView status = root.findViewById(R.id.market_status);
+        if (status == null) return;
+        long updated = prefs.getPriceUpdatedAt();
+        if (updated > 0) {
+            String time = new java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault())
+                    .format(new java.util.Date(updated));
+            status.setText("Live market prices · Updated " + time + " · Wallet not connected");
+        } else if (System.currentTimeMillis() - prefs.getPriceLastAttempt() < 15_000) {
+            status.setText("Fetching live prices · Wallet not connected");
+        } else {
+            status.setText("Live prices unavailable · Wallet not connected");
+        }
     }
 
     private void updateBalanceVisibility() {

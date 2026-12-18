@@ -120,7 +120,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Demo purchase · no payment required"
+                    android:text="No payment provider connected"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:layout_marginStart="10dp"
@@ -332,7 +332,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Demo only — no live prices, payment or real SOL transfer."
+                android:text="Live market quote. This screen only changes the locally displayed balance; it cannot take payment or transfer SOL."
                 android:textColor="#AAAAAA"
                 android:textSize="13sp"
                 android:gravity="center"
@@ -342,7 +342,7 @@
                 android:id="@+id/add_demo_sol_button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Add demo SOL"
+                android:text="Add to local balance"
                 android:textColor="#FFFFFF"
                 android:backgroundTint="#6F5BFF" />
         </LinearLayout>

@@ -15,7 +15,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-/** Hidden editor for the static demo wallet UI. */
+/** Hidden editor for locally displayed account and balance values. */
 public class EditWallet extends AppCompatActivity {
     private EditText amountField;
     private EditText accountName;
@@ -44,7 +44,7 @@ public class EditWallet extends AppCompatActivity {
         scroll.addView(page);
 
         page.addView(label("Edit Wallet", 24, true), matchWrap());
-        TextView note = label("Demo balances only · saved on this device", 13, false);
+        TextView note = label("Balances are stored locally · no wallet is connected", 13, false);
         note.setTextColor(Color.LTGRAY);
         addGap(page, 6);
         page.addView(note, matchWrap());
@@ -52,7 +52,7 @@ public class EditWallet extends AppCompatActivity {
         addSection(page, "SET A COIN BALANCE");
         String[] names = WalletPrefs.getNames();
         String[] choices = new String[symbols.length];
-        for (int i = 0; i < symbols.length; i++) choices[i] = names[i] + " (" + symbols[i] + ")";
+        for (int i = 0; i < symbols.length; i++) choices[i] = names[i] + " · " + WalletPrefs.getDisplaySymbol(symbols[i]);
         coinPicker = new Spinner(this);
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, choices) {
             @Override public android.view.View getView(int position, android.view.View convertView, ViewGroup parent) {
@@ -124,7 +124,7 @@ public class EditWallet extends AppCompatActivity {
         page.addView(reset, resetParams);
         reset.setOnClickListener(v -> {
             prefs.reset();
-            Toast.makeText(this, "Demo wallet reset", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Balances reset", Toast.LENGTH_SHORT).show();
             finish();
         });
 
@@ -146,8 +146,8 @@ public class EditWallet extends AppCompatActivity {
     private void updateAmountSummary() {
         String symbol = selectedSymbol();
         int index = WalletPrefs.getIndex(symbol);
-        String usd = index < 0 ? "$0.00" : prefs.getTokenValue(index);
-        amountSummary.setText("Current: " + prefs.getTokenAmount(index) + "  ·  demo value " + usd);
+        String usd = index < 0 ? "—" : prefs.getTokenValue(index);
+        amountSummary.setText("Current: " + prefs.getTokenAmount(index) + "  ·  current market value " + usd);
     }
 
     private boolean saveSelectedAmount() {
@@ -158,7 +158,7 @@ public class EditWallet extends AppCompatActivity {
             return false;
         }
         updateAmountSummary();
-        Toast.makeText(this, symbol + " balance saved", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, WalletPrefs.getDisplaySymbol(symbol) + " balance saved", Toast.LENGTH_SHORT).show();
         return true;
     }
 

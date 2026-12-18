@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-/** Local-only editable values for this non-custodial demo UI. */
+/** Locally stored display values for this wallet interface. */
 public final class WalletPrefs {
     private static final String PREFS = "editable_demo_wallet";
     private static final String ACCOUNT = "account_name";
@@ -20,9 +20,8 @@ public final class WalletPrefs {
     private static final String WELCOME = "welcome_name";
     private static final String ACTIVITY = "activity_rows";
     private static final String[] SYMBOLS = {"BTC", "ETH", "BASE", "POL", "SOL", "SUI", "USDC"};
-    private static final String[] NAMES = {"Bitcoin", "Ethereum", "Base", "Polygon", "Solana", "Sui", "USD Coin"};
-    // Fixed illustrative prices for the demo UI only. No live price feed or funds are used.
-    private static final String[] DEMO_PRICES = {"100000", "3000", "1", "0.5", "150", "3", "1"};
+    private static final String[] DISPLAY_SYMBOLS = {"BTC", "ETH", "ETH (Base)", "POL", "SOL", "SUI", "USDC"};
+    private static final String[] NAMES = {"Bitcoin", "Ethereum", "Ethereum on Base", "Polygon", "Solana", "Sui", "USD Coin"};
     private final SharedPreferences prefs;
 
     public WalletPrefs(Context context) {
@@ -38,6 +37,10 @@ public final class WalletPrefs {
 
     public static String[] getSymbols() { return SYMBOLS.clone(); }
     public static String[] getNames() { return NAMES.clone(); }
+    public static String getDisplaySymbol(String symbol) {
+        int index = getIndex(symbol);
+        return index < 0 ? symbol : DISPLAY_SYMBOLS[index];
+    }
     public static int getIndex(String symbol) {
         for (int i = 0; i < SYMBOLS.length; i++) if (SYMBOLS[i].equalsIgnoreCase(symbol)) return i;
         return -1;
@@ -55,7 +58,7 @@ public final class WalletPrefs {
 
     public String getTokenAmount(int index) {
         String symbol = SYMBOLS[index];
-        return getTokenQuantity(symbol) + " " + symbol;
+        return getTokenQuantity(symbol) + " " + DISPLAY_SYMBOLS[index];
     }
 
     public boolean setTokenAmount(String symbol, String quantity) {
@@ -78,25 +81,38 @@ public final class WalletPrefs {
     }
 
     public String getTokenValue(int index) {
-        String symbol = SYMBOLS[index];
-        BigDecimal value = new BigDecimal(getTokenQuantity(symbol))
-                .multiply(new BigDecimal(DEMO_PRICES[index])).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal price = getMarketPrice(SYMBOLS[index]);
+        if (price.signum() <= 0) return "—";
+        BigDecimal value = new BigDecimal(getTokenQuantity(SYMBOLS[index]))
+                .multiply(price).setScale(2, RoundingMode.HALF_UP);
         return NumberFormat.getCurrencyInstance(Locale.US).format(value);
     }
 
     public String getTokenUnitPrice(int index) {
-        return NumberFormat.getCurrencyInstance(Locale.US).format(new BigDecimal(DEMO_PRICES[index]));
+        BigDecimal price = getMarketPrice(SYMBOLS[index]);
+        return price.signum() <= 0 ? "—" : NumberFormat.getCurrencyInstance(Locale.US).format(price);
     }
 
-    public BigDecimal getDemoUnitPrice(String symbol) {
+    public BigDecimal getMarketPrice(String symbol) {
         int index = getIndex(symbol);
-        return index < 0 ? BigDecimal.ZERO : new BigDecimal(DEMO_PRICES[index]);
+        if (index < 0) return BigDecimal.ZERO;
+        try { return new BigDecimal(prefs.getString("market_price_" + SYMBOLS[index], "0")); }
+        catch (NumberFormatException ignored) { return BigDecimal.ZERO; }
     }
 
-    /** Kept for compatibility with callers from the earlier editor. */
+    public void setMarketPrice(String symbol, String price) {
+        int index = getIndex(symbol);
+        if (index >= 0) prefs.edit().putString("market_price_" + SYMBOLS[index], price).apply();
+    }
+
+    public long getPriceLastAttempt() { return prefs.getLong("market_price_last_attempt", 0L); }
+    public void setPriceLastAttempt(long time) { prefs.edit().putLong("market_price_last_attempt", time).apply(); }
+    public long getPriceUpdatedAt() { return prefs.getLong("market_price_updated_at", 0L); }
+    public void setPriceUpdatedAt(long time) { prefs.edit().putLong("market_price_updated_at", time).apply(); }
+
     public String getTokenValue(String symbol) {
         int index = getIndex(symbol);
-        return index < 0 ? "$0.00" : getTokenValue(index);
+        return index < 0 ? "—" : getTokenValue(index);
     }
 
     public void setToken(int index, String amount, String ignoredValue) {

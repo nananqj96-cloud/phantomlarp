@@ -26,7 +26,11 @@ public class BuyWithSol extends AppCompatActivity {
         setContentView(R.layout.activity_buy_with_sol);
         Window window = getWindow();
         window.setNavigationBarColor(Color.parseColor("#1C1C1C"));
-        solPrice = new WalletPrefs(this).getDemoUnitPrice("SOL");
+        solPrice = new WalletPrefs(this).getMarketPrice("SOL");
+        MarketPrices.refresh(this, () -> {
+            solPrice = new WalletPrefs(this).getMarketPrice("SOL");
+            updateDisplays();
+        });
         usdDisplay = findViewById(R.id.display_amount_usd);
         solDisplay = findViewById(R.id.display_amount_sol);
         ImageView back = findViewById(R.id.back_button_buy_sol);
@@ -51,7 +55,7 @@ public class BuyWithSol extends AppCompatActivity {
             updateDisplays();
         });
         Button addSol = findViewById(R.id.add_demo_sol_button);
-        addSol.setOnClickListener(v -> addDemoSol());
+        addSol.setOnClickListener(v -> applyLocalSolBalance());
         updateDisplays();
     }
 
@@ -79,12 +83,16 @@ public class BuyWithSol extends AppCompatActivity {
 
     private void updateDisplays() {
         BigDecimal usd = readUsd();
-        BigDecimal sol = solPrice.signum() == 0 ? BigDecimal.ZERO : usd.divide(solPrice, 8, RoundingMode.DOWN).stripTrailingZeros();
         usdDisplay.setText("$" + usd.stripTrailingZeros().toPlainString());
-        solDisplay.setText(sol.toPlainString() + " SOL · demo estimate");
+        if (solPrice.signum() <= 0) {
+            solDisplay.setText("Current SOL price unavailable");
+        } else {
+            BigDecimal sol = usd.divide(solPrice, 8, RoundingMode.DOWN).stripTrailingZeros();
+            solDisplay.setText(sol.toPlainString() + " SOL · at " + new WalletPrefs(this).getTokenUnitPrice(WalletPrefs.getIndex("SOL")));
+        }
     }
 
-    private void addDemoSol() {
+    private void applyLocalSolBalance() {
         BigDecimal usd = readUsd();
         if (usd.signum() <= 0 || solPrice.signum() <= 0) {
             Toast.makeText(this, "Enter an amount above zero.", Toast.LENGTH_SHORT).show();
@@ -93,8 +101,8 @@ public class BuyWithSol extends AppCompatActivity {
         BigDecimal sol = usd.divide(solPrice, 8, RoundingMode.DOWN).stripTrailingZeros();
         WalletPrefs wallet = new WalletPrefs(this);
         wallet.adjustTokenAmount("SOL", sol);
-        wallet.addActivity("Added " + sol.toPlainString() + " SOL (demo)", "Demo buy · no payment made");
-        Toast.makeText(this, "Demo SOL added. No payment was charged.", Toast.LENGTH_LONG).show();
+        wallet.addActivity("Local balance +" + sol.toPlainString() + " SOL", "No purchase or transfer was made");
+        Toast.makeText(this, "Displayed SOL balance updated; no payment was made.", Toast.LENGTH_LONG).show();
         finish();
     }
 }

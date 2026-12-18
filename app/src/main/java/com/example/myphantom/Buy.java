@@ -43,19 +43,19 @@ public class Buy extends AppCompatActivity {
         row.setPadding(16, 14, 16, 14);
         row.setBackgroundResource(R.drawable.rounded_button_secondary);
         TextView text = new TextView(this);
-        text.setText("Base  ·  BASE");
+        text.setText("Ethereum on Base  ·  ETH (Base)");
         text.setTextColor(Color.WHITE);
         text.setTextSize(16);
         row.addView(text, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        TextView demo = new TextView(this);
-        demo.setText("DEMO");
-        demo.setTextColor(Color.LTGRAY);
-        row.addView(demo);
+        TextView asset = new TextView(this);
+        asset.setText("ETH");
+        asset.setTextColor(Color.LTGRAY);
+        row.addView(asset);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         params.bottomMargin = 8;
         list.addView(row, params);
-        row.setOnClickListener(v -> showDemoBuyDialog("Base", "BASE"));
+        row.setOnClickListener(v -> showDemoBuyDialog("Ethereum on Base", "BASE"));
     }
 
     private void bindDemoBuy(int viewId, String name, String symbol) {
@@ -69,24 +69,24 @@ public class Buy extends AppCompatActivity {
         int pad = Math.round(20 * getResources().getDisplayMetrics().density);
         form.setPadding(pad, 0, pad, 0);
         TextView note = new TextView(this);
-        note.setText("Demo only — this adds a local balance without charging or transferring funds.");
+        note.setText("This changes only the balance displayed in this app. No payment or blockchain transfer occurs.");
         form.addView(note);
         EditText quantity = new EditText(this);
         quantity.setHint("Amount of " + symbol + " to add");
         quantity.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         form.addView(quantity);
         new AlertDialog.Builder(this)
-                .setTitle("Add demo " + name)
+                .setTitle("Add " + name + " balance")
                 .setView(form)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Add to demo wallet", (dialog, which) -> {
+                .setPositiveButton("Update displayed balance", (dialog, which) -> {
                     try {
                         BigDecimal amount = new BigDecimal(quantity.getText().toString().trim());
                         if (amount.signum() <= 0) throw new NumberFormatException();
                         WalletPrefs wallet = new WalletPrefs(this);
                         wallet.adjustTokenAmount(symbol, amount);
-                        wallet.addActivity("Added " + amount.stripTrailingZeros().toPlainString() + " " + symbol + " (demo)", "No payment or transfer");
-                        Toast.makeText(this, "Demo balance updated. No real purchase was made.", Toast.LENGTH_LONG).show();
+                        wallet.addActivity("Local balance +" + amount.stripTrailingZeros().toPlainString() + " " + WalletPrefs.getDisplaySymbol(symbol), "No purchase or transfer was made");
+                        Toast.makeText(this, "Displayed balance updated; no payment was made.", Toast.LENGTH_LONG).show();
                     } catch (Exception ignored) {
                         Toast.makeText(this, "Enter a valid amount.", Toast.LENGTH_SHORT).show();
                     }

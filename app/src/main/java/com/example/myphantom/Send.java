@@ -99,10 +99,10 @@ public class Send extends AppCompatActivity {
         int pad = Math.round(20 * getResources().getDisplayMetrics().density);
         form.setPadding(pad, 0, pad, 0);
         TextView disclaimer = new TextView(this);
-        disclaimer.setText("Demo only — this changes local balances and does not send crypto.");
+        disclaimer.setText("This changes only the locally displayed balance. It does not send crypto.");
         form.addView(disclaimer);
         EditText amount = new EditText(this);
-        amount.setHint("Amount in " + token.getSymbol());
+        amount.setHint("Amount in " + WalletPrefs.getDisplaySymbol(token.getSymbol()));
         amount.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         form.addView(amount);
         EditText destination = new EditText(this);
@@ -110,22 +110,22 @@ public class Send extends AppCompatActivity {
         destination.setSingleLine(true);
         form.addView(destination);
         new AlertDialog.Builder(this)
-                .setTitle("Send " + token.getName() + " (demo)")
+                .setTitle("Send " + token.getName())
                 .setView(form)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Send demo", (dialog, which) -> {
+                .setPositiveButton("Confirm local change", (dialog, which) -> {
                     try {
                         BigDecimal quantity = new BigDecimal(amount.getText().toString().trim());
                         if (quantity.signum() <= 0) throw new NumberFormatException();
                         WalletPrefs wallet = new WalletPrefs(this);
                         if (!wallet.adjustTokenAmount(token.getSymbol(), quantity.negate())) {
-                            Toast.makeText(this, "Not enough demo " + token.getSymbol() + ". Set the balance in Edit Wallet.", Toast.LENGTH_LONG).show();
+                            Toast.makeText(this, "Displayed " + WalletPrefs.getDisplaySymbol(token.getSymbol()) + " balance is too low. Update it in Edit Wallet.", Toast.LENGTH_LONG).show();
                             return;
                         }
                         String to = destination.getText().toString().trim();
-                        if (to.isEmpty()) to = "Demo recipient";
-                        wallet.addActivity("Sent " + quantity.stripTrailingZeros().toPlainString() + " " + token.getSymbol(), "To " + to);
-                        Toast.makeText(this, "Demo send complete — no real crypto was sent.", Toast.LENGTH_LONG).show();
+                        if (to.isEmpty()) to = "Unspecified recipient";
+                        wallet.addActivity("Local balance −" + quantity.stripTrailingZeros().toPlainString() + " " + WalletPrefs.getDisplaySymbol(token.getSymbol()), "Recipient label: " + to + " · no blockchain transfer");
+                        Toast.makeText(this, "Displayed balance updated; no crypto was sent.", Toast.LENGTH_LONG).show();
                     } catch (Exception ignored) {
                         Toast.makeText(this, "Enter a valid amount.", Toast.LENGTH_SHORT).show();
                     }
@@ -139,7 +139,7 @@ public class Send extends AppCompatActivity {
 
         tokenList.add(new Token("Solana", "SOL", "2GTE...2BYF", "ic_solana"));
         tokenList.add(new Token("Ethereum", "ETH", "0x26b9...9f8A", "ic_eth"));
-        tokenList.add(new Token("Base", "BASE", "0x26b9...9f8A", "ic_base"));
+        tokenList.add(new Token("Ethereum on Base", "BASE", "0x26b9...9f8A", "ic_base"));
         tokenList.add(new Token("Sui", "SUI", "0x4827...c2b3", "ic_sui"));
         tokenList.add(new Token("Polygon", "POL", "0x26b9...9f8A", "ic_polygon"));
         tokenList.add(new Token("Bitcoin", "BTC", "bc1q...uygr", "ic_bitcoin"));
