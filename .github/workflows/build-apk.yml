@@ -40,7 +40,9 @@ jobs:
           ./gradlew --no-daemon assembleDebug --stacktrace --info > /tmp/gradle-build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
-            details=$(tail -n 120 /tmp/gradle-build.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{ printf "%s%%0A", $0 }')
+            details=$(grep -Ei '(^FAILURE:|What went wrong:|Execution failed for task|error:|Exception|Could not|^> )' /tmp/gradle-build.log | tail -n 30)
+            if [ -z "$details" ]; then details=$(tail -n 15 /tmp/gradle-build.log); fi
+            details=$(printf '%s' "$details" | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{ printf "%s%%0A", $0 }')
             echo "::error title=Gradle build::${details}"
             exit "$result"
           fi
