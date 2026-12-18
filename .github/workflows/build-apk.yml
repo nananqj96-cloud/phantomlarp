@@ -35,17 +35,7 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Build debug APK
-        run: |
-          set +e
-          ./gradlew --no-daemon assembleDebug --stacktrace --info > /tmp/gradle-build.log 2>&1
-          result=$?
-          if [ "$result" -ne 0 ]; then
-            details=$(grep -Ei '(^FAILURE:|What went wrong:|Execution failed for task|error:|Exception|Could not|^> )' /tmp/gradle-build.log | tail -n 30)
-            if [ -z "$details" ]; then details=$(tail -n 15 /tmp/gradle-build.log); fi
-            details=$(printf '%s' "$details" | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{ printf "%s%%0A", $0 }')
-            echo "::error title=Gradle build::${details}"
-            exit "$result"
-          fi
+        run: ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
