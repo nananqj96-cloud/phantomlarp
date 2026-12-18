@@ -78,7 +78,9 @@ jobs:
           ./gradlew --no-daemon assembleDebug -PreactNativeArchitectures=arm64-v8a --stacktrace 2>&1 | tee "$RUNNER_TEMP/ledger-gradle-build.log"
           status=${PIPESTATUS[0]}
           if (( status != 0 )); then
-            details="$(tail -n 35 "$RUNNER_TEMP/ledger-gradle-build.log" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
+            details="$(grep -E -B 4 -A 10 'What went wrong|Execution failed for task|^Caused by:|Exception is:|FAILURE: Build failed' "$RUNNER_TEMP/ledger-gradle-build.log" | tail -n 80 || true)"
+            if [[ -z "$details" ]]; then details="$(tail -n 80 "$RUNNER_TEMP/ledger-gradle-build.log")"; fi
+            details="$(printf '%s' "$details" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
             echo "::error title=Ledger APK build failed::$details"
             exit "$status"
           fi
