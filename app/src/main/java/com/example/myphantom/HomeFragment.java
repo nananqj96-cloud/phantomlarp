@@ -37,8 +37,6 @@ public class HomeFragment extends Fragment {
     private TextView collectionTab;
     private LinearLayout tokensContentContainer;
     private LinearLayout collectionsContentContainer;
-    private TextView homeBtcAmount;
-    private TextView homeBtcValue;
     private TextView portfolioTotalValue;
     private TextView portfolioChange;
     private boolean isBalanceHidden = false; // Track balance visibility state
@@ -77,7 +75,8 @@ public class HomeFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
         ImageView searchBtn = view.findViewById(R.id.searchbtn);
-        ImageView scanQr = view.findViewById(R.id.scanqr);
+        ImageView discoverBtn = view.findViewById(R.id.discoverbtn);
+        ImageView historyBtn = view.findViewById(R.id.historybtn);
         ImageView myProfileBtn = view.findViewById(R.id.myprofilebtn);
         LinearLayout swapBtn = view.findViewById(R.id.swapbtn);
         LinearLayout receiveBtn = view.findViewById(R.id.receivebtn);
@@ -87,8 +86,6 @@ public class HomeFragment extends Fragment {
         tokensTab = view.findViewById(R.id.tokens_tab);
         collectionTab = view.findViewById(R.id.collection_tab);
         tokensContentContainer = view.findViewById(R.id.tokens_content_container);
-        homeBtcAmount = view.findViewById(R.id.home_btc_amount);
-        homeBtcValue = view.findViewById(R.id.home_btc_value);
         portfolioTotalValue = view.findViewById(R.id.portfolio_total_value);
         portfolioChange = view.findViewById(R.id.portfolio_change);
         portfolioTotalValue.setOnClickListener(v -> {
@@ -113,7 +110,12 @@ public class HomeFragment extends Fragment {
         collectionTab.setOnClickListener(v -> selectTab(collectionTab));
 
         searchBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Search.class)));
-        scanQr.setOnClickListener(v -> startActivity(new Intent(requireActivity(), ScanQr.class)));
+        discoverBtn.setOnClickListener(v -> {
+            if (listener != null) listener.onNavigateToFragment(R.id.nav_feed);
+        });
+        historyBtn.setOnClickListener(v -> {
+            if (listener != null) listener.onNavigateToFragment(R.id.nav_history);
+        });
         myProfileBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Profile.class)));
         receiveBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Receive.class)));
         sendBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Send.class)));
@@ -225,14 +227,14 @@ public class HomeFragment extends Fragment {
     private void updateTabStatesAndContent(TextView selectedTab, LinearLayout newlyVisibleContent) {
         // Reset all tabs to unselected state
         tokensTab.setBackgroundResource(R.drawable.tab_unselected_background);
-        tokensTab.setTextColor(Color.parseColor("#828795"));
+        tokensTab.setTextColor(Color.parseColor("#AAAAAA"));
 
         collectionTab.setBackgroundResource(R.drawable.tab_unselected_background);
-        collectionTab.setTextColor(Color.parseColor("#828795"));
+        collectionTab.setTextColor(Color.parseColor("#AAAAAA"));
 
         // Set the selected tab's background and text color
         selectedTab.setBackgroundResource(R.drawable.tab_selected_background);
-        selectedTab.setTextColor(Color.parseColor("#A6B1FF"));
+        selectedTab.setTextColor(Color.parseColor("#BDB3FF"));
 
         // Show newly visible content with fade-in animation
         newlyVisibleContent.setVisibility(View.VISIBLE);
@@ -261,10 +263,6 @@ public class HomeFragment extends Fragment {
 
     private void refreshEditableValues(View root) {
         WalletPrefs prefs = new WalletPrefs(requireContext());
-        TextView handle = root.findViewById(R.id.username_header);
-        TextView account = root.findViewById(R.id.account_name_header);
-        if (handle != null) handle.setText(prefs.getUsername());
-        if (account != null) account.setText(prefs.getAccountName());
         updateBalanceVisibility();
         updateMarketStatus(root, prefs);
         MarketPrices.refresh(requireContext(), () -> {
@@ -283,11 +281,11 @@ public class HomeFragment extends Fragment {
         if (updated > 0) {
             String time = new java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault())
                     .format(new java.util.Date(updated));
-            status.setText("Live market prices · Updated " + time + " · Wallet not connected");
+            status.setText("Live market prices · Updated " + time);
         } else if (System.currentTimeMillis() - prefs.getPriceLastAttempt() < 15_000) {
-            status.setText("Fetching live prices · Wallet not connected");
+            status.setText("Fetching live market prices");
         } else {
-            status.setText("Live prices unavailable · Wallet not connected");
+            status.setText("Live market prices unavailable");
         }
     }
 
@@ -296,12 +294,6 @@ public class HomeFragment extends Fragment {
         WalletPrefs prefs = new WalletPrefs(requireContext());
         if (portfolioTotalValue != null) {
             portfolioTotalValue.setText(isBalanceHidden ? "****" : formatPortfolioTotal(prefs));
-        }
-        if (homeBtcAmount != null) {
-            homeBtcAmount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(0));
-        }
-        if (homeBtcValue != null) {
-            homeBtcValue.setText(isBalanceHidden ? "****" : prefs.getTokenValue(0));
         }
         updatePortfolioChange(prefs);
         if (tokensContentContainer == null) return;
@@ -322,13 +314,13 @@ public class HomeFragment extends Fragment {
             TextView amount = (TextView) middleColumn.getChildAt(1);
             TextView value = (TextView) rightColumn.getChildAt(0);
             TextView secondaryValue = (TextView) rightColumn.getChildAt(1);
-            amount.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
-            value.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(i));
+            amount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(i));
+            value.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
             BigDecimal change = prefs.getMarketChange(WalletPrefs.getSymbols()[i]);
             secondaryValue.setText(isBalanceHidden ? "****" : formatChange(change));
             secondaryValue.setTextColor(isBalanceHidden || change == null
-                    ? Color.parseColor("#828795")
-                    : change.signum() >= 0 ? Color.parseColor("#65C995") : Color.parseColor("#F07878"));
+                    ? Color.parseColor("#AAAAAA")
+                    : change.signum() >= 0 ? Color.parseColor("#41CCB4") : Color.parseColor("#EA2E49"));
         }
     }
 
@@ -336,7 +328,7 @@ public class HomeFragment extends Fragment {
         if (portfolioChange == null) return;
         if (isBalanceHidden) {
             portfolioChange.setText("••••");
-            portfolioChange.setTextColor(Color.parseColor("#A3A7B2"));
+            portfolioChange.setTextColor(Color.parseColor("#A8A8A8"));
             return;
         }
         BigDecimal currentValue = BigDecimal.ZERO;
@@ -361,14 +353,14 @@ public class HomeFragment extends Fragment {
         }
         if (!hasBalance || unavailable || previousValue.signum() <= 0) {
             portfolioChange.setText("— · Today");
-            portfolioChange.setTextColor(Color.parseColor("#A3A7B2"));
+            portfolioChange.setTextColor(Color.parseColor("#A8A8A8"));
             return;
         }
         BigDecimal percent = currentValue.subtract(previousValue).multiply(hundred)
                 .divide(previousValue, 4, RoundingMode.HALF_UP);
         portfolioChange.setText(formatChange(percent) + " · Today");
         portfolioChange.setTextColor(percent.signum() >= 0
-                ? Color.parseColor("#65C995") : Color.parseColor("#F07878"));
+                ? Color.parseColor("#41CCB4") : Color.parseColor("#EA2E49"));
     }
 
     private String formatChange(BigDecimal changePercent) {

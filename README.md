@@ -1,6 +1,10 @@
-# Ledger Live Android UI port
+# Ledger Live-style Android portfolio
 
-A native Android port of the Ledger Live mobile portfolio interface and its wallet-screen interactions, implemented within this existing Android app. This is an unofficial UI port: it does not connect to a Ledger device or wallet, hold funds, or perform cryptocurrency transactions. Portfolio balances are local display amounts valued with live USD quotes; the overview and asset rows show live 24-hour changes when the market API provides them.
+This Android app recreates the Ledger Live mobile portfolio screen within the existing Phantom app. The portfolio typography, dark palette, Android launcher artwork, and screen structure are taken from Ledger's open-source Ledger Live Mobile repository; the screen itself is implemented natively in Android XML/Java rather than running Ledger Live's React Native components. It is therefore a close visual port, not a byte-for-byte build of Ledger Live Mobile.
+
+It launches directly to the dashboard. Portfolio amounts are local display values entered in the hidden editor and priced using live USD market quotes; this app does not connect to a Ledger device or wallet, hold funds, or make real cryptocurrency transfers or purchases. The Receive, Send, Swap, and Buy screens are local UI only.
+
+Ledger Live source and artwork: <https://github.com/ledgerhq/ledger-live> (MIT; attribution/license in `LICENSES/LedgerLive-MIT.txt`). The included Inter fonts are licensed under the SIL Open Font License (`LICENSES/Inter-OFL.txt`). This project is unofficial and is not affiliated with Ledger.
 
 ## Hidden demo editor
 

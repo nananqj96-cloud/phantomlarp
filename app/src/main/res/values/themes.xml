@@ -1,9 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Phantom" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Base.Theme.Phantom" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/ledger_inter</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:colorBackground">#131214</item>
+        <item name="colorSurface">#1C1D1F</item>
+        <item name="android:windowBackground">#131214</item>
+        <item name="android:statusBarColor">#131214</item>
+        <item name="android:navigationBarColor">#131214</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="colorAccent">#BDB3FF</item>
+        <item name="colorPrimary">#BDB3FF</item>
+        <item name="colorOnPrimary">#131214</item>
+        <item name="colorPrimaryDark">#131214</item>
     </style>
-
     <style name="Theme.Phantom" parent="Base.Theme.Phantom" />
 </resources>

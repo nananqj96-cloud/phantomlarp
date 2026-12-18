@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#0D0F13">
+    android:background="#131214">
 
     <LinearLayout
         android:id="@+id/fixed_header_layout"
@@ -14,54 +14,18 @@
         android:gravity="center_vertical"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="5dp"
-        android:background="#0D0F13"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="#131214"
         android:elevation="0dp">
 
         <ImageView
             android:id="@+id/myprofilebtn"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:padding="3dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="2dp"
+            android:contentDescription="My wallet"
             android:src="@drawable/ic_profile" />
-
-        <LinearLayout
-            android:orientation="vertical"
-            android:layout_marginStart="8dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LEDGER LIVE"
-                android:textColor="#A6B1FF"
-                android:textSize="10sp"
-                android:letterSpacing="0.12"
-                android:textStyle="bold"
-                android:fontFamily="@font/myfont" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/username_header"
-                android:text="My portfolio"
-                android:textColor="#969BA8"
-                android:textSize="12sp"
-                android:letterSpacing="0.02"
-                android:fontFamily="@font/myfont" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/account_name_header"
-                android:text="Account 1"
-                android:textColor="#F3F4F8"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:fontFamily="@font/myfont" />
-        </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -71,19 +35,36 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:id="@+id/scanqr"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_scan"
-                app:tint="#D5D8E1" />
+                android:id="@+id/discoverbtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="10dp"
+                android:background="@drawable/ledger_topbar_button"
+                android:contentDescription="Discover"
+                android:src="@drawable/ic_ledger_compass"
+                app:tint="#FFFFFF" />
 
             <ImageView
                 android:id="@+id/searchbtn"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="20dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:padding="10dp"
+                android:background="@drawable/ledger_topbar_button"
+                android:contentDescription="Search"
                 android:src="@drawable/ic_search"
-                app:tint="#D5D8E1" />
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/historybtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:padding="10dp"
+                android:background="@drawable/ledger_topbar_button"
+                android:contentDescription="Transaction history"
+                android:src="@drawable/ic_history"
+                app:tint="#FFFFFF" />
         </LinearLayout>
     </LinearLayout>
 
@@ -97,7 +78,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
-            android:background="#0D0F13">
+            android:background="#131214">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -113,7 +94,9 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@android:color/transparent"
-                    android:paddingTop="20dp"
+                    android:gravity="center"
+                    android:minHeight="208dp"
+                    android:paddingTop="12dp"
                     android:paddingBottom="12dp"
                     android:layout_marginBottom="4dp">
 
@@ -122,93 +105,53 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="$0.00"
-                        android:textColor="#F5F6FA"
-                        android:textSize="40sp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="32sp"
                         android:textStyle="bold"
                         android:gravity="center"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="@font/myfont" />
+                        android:fontFamily="@font/ledger_inter" />
 
-                    <TextView
-                        android:id="@+id/portfolio_change"
+                    <LinearLayout
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="40dp"
                         android:layout_gravity="center_horizontal"
                         android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
                         android:background="@drawable/ledger_analytic_pill"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="8dp"
-                        android:text="— · Today"
-                        android:textColor="#A3A7B2"
-                        android:textSize="13sp"
-                        android:fontFamily="@font/myfont" />
+                        android:paddingHorizontal="16dp">
+
+                        <TextView
+                            android:id="@+id/portfolio_change"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="— · Today"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/ledger_inter" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="4dp"
+                            android:src="@drawable/ic_ledger_chevron_right"
+                            app:tint="#FFFFFF" />
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/market_status"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Fetching live prices · Wallet not connected"
-                        android:textColor="#8F95A3"
+                        android:text="Fetching live market prices"
+                        android:textColor="#AAAAAA"
                         android:textSize="11sp"
                         android:gravity="center"
-                        android:fontFamily="@font/myfont" />
+                        android:fontFamily="@font/ledger_inter" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="18dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="#2A2D35" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-
-                        <ImageView
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:contentDescription="Bitcoin"
-                            android:src="@drawable/ic_bitcoin" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:layout_marginStart="14dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Bitcoin"
-                                android:textColor="#F5F6FA"
-                                android:textSize="15sp"
-                                android:fontFamily="@font/myfont" />
-
-                            <TextView
-                                android:id="@+id/home_btc_amount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="0 BTC"
-                                android:textColor="#A3A7B2"
-                                android:textSize="13sp"
-                                android:fontFamily="@font/myfont" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/home_btc_value"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="$0.00"
-                            android:textColor="#F5F6FA"
-                            android:textSize="14sp"
-                            android:fontFamily="@font/myfont" />
-                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- Quick A  uuuctions Section -->
@@ -235,7 +178,7 @@
                             android:layout_width="48dp"
                             android:layout_height="48dp"
                             android:background="@drawable/ledger_action_circle"
-                            app:tint="#8493FF"
+                            app:tint="#BDB3FF"
                             android:src="@drawable/ic_receive"
                             android:padding="13dp" />
 
@@ -244,9 +187,9 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Receive"
-                            android:textColor="#D7DAE2"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
-                            android:fontFamily="@font/myfont" />
+                            android:fontFamily="@font/ledger_inter" />
                     </LinearLayout>
 
                     <!-- Send Button -->
@@ -265,7 +208,7 @@
                             android:layout_width="48dp"
                             android:layout_height="48dp"
                             android:background="@drawable/ledger_action_circle"
-                            app:tint="#8493FF"
+                            app:tint="#BDB3FF"
                             android:src="@drawable/ic_send"
                             android:padding="13dp" />
 
@@ -273,9 +216,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Send"
-                            android:textColor="#D7DAE2"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
 
@@ -295,16 +238,16 @@
                             android:layout_height="48dp"
                             android:background="@drawable/ledger_action_circle"
                             android:src="@drawable/ic_swap"
-                            app:tint="#8493FF"
+                            app:tint="#BDB3FF"
                             android:padding="13dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Swap"
-                            android:textColor="#D7DAE2"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
 
@@ -323,7 +266,7 @@
                             android:layout_width="48dp"
                             android:layout_height="48dp"
                             android:background="@drawable/ledger_action_circle"
-                            app:tint="#8493FF"
+                            app:tint="#BDB3FF"
                             android:src="@drawable/ic_buy"
                             android:padding="13dp" />
 
@@ -331,9 +274,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Buy"
-                            android:textColor="#D7DAE2"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -351,7 +294,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:background="@drawable/rounded_button_options"
+                        android:background="@drawable/ledger_category_switcher"
                         android:padding="8dp"
                         android:layout_marginBottom="16dp"
                         android:layout_marginHorizontal="10dp">
@@ -361,11 +304,11 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:text="ASSETS"
-                            android:textColor="#A6B1FF"
+                            android:text="Crypto"
+                            android:textColor="#BDB3FF"
                             android:textSize="14sp"
                             android:textStyle="bold"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:gravity="center"
                             android:paddingVertical="8dp"
                             android:background="@drawable/tab_selected_background" />
@@ -375,11 +318,11 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:text="NFTS"
-                            android:textColor="#828795"
+                            android:text="NFTs"
+                            android:textColor="#AAAAAA"
                             android:textSize="14sp"
                             android:textStyle="bold"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:gravity="center"
                             android:paddingVertical="8dp"
                             android:background="@drawable/tab_unselected_background" />
@@ -390,7 +333,7 @@
                             android:layout_height="32dp"
                             android:background="@drawable/ledger_action_circle"
                             android:src="@drawable/ic_add"
-                            app:tint="#A6B1FF"
+                            app:tint="#BDB3FF"
                             android:padding="7dp"
                             android:layout_marginStart="8dp"
                             android:layout_gravity="center_vertical"/>
@@ -435,7 +378,7 @@
                                     android:text="Bitcoin"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -443,7 +386,7 @@
                                     android:text="0 BTC"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -458,7 +401,7 @@
                                     android:text="$0.00"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -466,7 +409,7 @@
                                     android:text="$0.00"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
                         </LinearLayout>
 
@@ -503,7 +446,7 @@
                                     android:layout_height="wrap_content"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -511,7 +454,7 @@
                                     android:text="0 ETH"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -526,7 +469,7 @@
                                     android:text="$0.00"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:text="$0.00"
@@ -534,7 +477,7 @@
                                     android:layout_height="wrap_content"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
                         </LinearLayout>
 
@@ -571,7 +514,7 @@
                                     android:text="Polygon"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -579,7 +522,7 @@
                                     android:text="0 POL"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -594,7 +537,7 @@
                                     android:text="$0.00"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -602,7 +545,7 @@
                                     android:text="$0.00"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
                         </LinearLayout>
 
@@ -639,7 +582,7 @@
                                     android:text="Solana"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -647,7 +590,7 @@
                                     android:text="0 SOL"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -662,7 +605,7 @@
                                     android:text="$0.00"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -670,7 +613,7 @@
                                     android:text="$0.00"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
                         </LinearLayout>
                         <!-- Sui -->
@@ -706,7 +649,7 @@
                                     android:text="Sui"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -714,7 +657,7 @@
                                     android:text="0 SUI"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -729,7 +672,7 @@
                                     android:text="$0.00"
                                     android:textColor="#FFFFFF"
                                     android:textSize="16sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -737,7 +680,7 @@
                                     android:text="$0.00"
                                     android:textColor="#AAAAAA"
                                     android:textSize="14sp"
-                                    android:fontFamily="@font/myfont" />
+                                    android:fontFamily="@font/ledger_inter" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
@@ -766,7 +709,7 @@
                             android:textColor="#FFFFFF"
                             android:textSize="20sp"
                             android:textStyle="bold"
-                            android:fontFamily="@font/myfont"
+                            android:fontFamily="@font/ledger_inter"
                             android:layout_marginBottom="8dp"/>
 
                         <TextView
@@ -775,7 +718,7 @@
                             android:text="Your NFTs will appear here."
                             android:textColor="#AAAAAA"
                             android:textSize="16sp"
-                            android:fontFamily="@font/myfont"/>
+                            android:fontFamily="@font/ledger_inter"/>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

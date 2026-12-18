@@ -63,8 +63,8 @@ public class Dashboard extends AppCompatActivity implements HomeFragment.OnFragm
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
         Window window = getWindow();
-        window.setNavigationBarColor(Color.parseColor("#0D0F13"));
-        window.setStatusBarColor(Color.parseColor("#0D0F13"));
+        window.setNavigationBarColor(Color.parseColor("#131214"));
+        window.setStatusBarColor(Color.parseColor("#131214"));
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         navHostFragment = findViewById(R.id.nav_host_fragment);
         bottomNavigationView.setOnItemSelectedListener(item -> {
