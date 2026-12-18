@@ -1,11 +1,13 @@
 diff --git a/apps/ledger-live-mobile/.env b/apps/ledger-live-mobile/.env
 new file mode 100644
-index 00000000..17bc8904
+index 00000000..7e5c6f34
 --- /dev/null
 +++ b/apps/ledger-live-mobile/.env
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,4 @@
 +DEMO_PORTFOLIO=true
 +APP_NAME="Ledger Wallet Demo"
++BRAZE_ANDROID_API_KEY="68278ab6-c8b3-415e-8ba8-dae96c83d6ff"
++BRAZE_CUSTOM_ENDPOINT="sdk.fra-02.braze.eu"
 diff --git a/apps/ledger-live-mobile/android/app/build.gradle b/apps/ledger-live-mobile/android/app/build.gradle
 index 538c0f20..8e867f59 100644
 --- a/apps/ledger-live-mobile/android/app/build.gradle
