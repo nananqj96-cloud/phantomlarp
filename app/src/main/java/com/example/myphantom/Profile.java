@@ -53,15 +53,6 @@ public class Profile extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-        Button addWalletButton = findViewById(R.id.addWalletButton);
-        ViewUtils.addPressEffect(addWalletButton);
-        addWalletButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(Profile.this, ConnectWallet.class);
-                startActivity(intent);
-            }
-        });
         editIcon.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

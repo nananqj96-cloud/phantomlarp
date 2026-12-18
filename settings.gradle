@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MyPhantom"
+rootProject.name = "Phantom"
 include ':app'

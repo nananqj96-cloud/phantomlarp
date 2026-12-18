@@ -1,4 +1,4 @@
-# MyPhantom demo app
+# Phantom demo app
 
 A native Android UI clone based on [nakul9096/PhantomCloneApp](https://github.com/nakul9096/PhantomCloneApp). This is a UI-only demonstration: it does not connect to a wallet, hold funds, or perform cryptocurrency transactions.
 

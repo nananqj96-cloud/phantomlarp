@@ -108,25 +108,14 @@
         android:layout_marginBottom="24dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:weightSum="2">
-
-        <Button
-            android:id="@+id/addWalletButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Add Wallet"
-            android:background="@drawable/rounded_bg"
-            android:textColor="#000000" />
+        android:weightSum="1">
 
         <Button
             android:id="@+id/viewProfileButton"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="View Profile"
             android:background="@drawable/rounded_button_secondary"
-            android:textColor="#FFFFFF"
-            android:layout_marginStart="12dp" />
+            android:textColor="#FFFFFF" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
