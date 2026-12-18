@@ -35,7 +35,16 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          set +e
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee /tmp/gradle-build.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            while IFS= read -r line; do
+              echo "::error title=Gradle build::${line}"
+            done < <(tail -n 100 /tmp/gradle-build.log)
+            exit "$result"
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
