@@ -530,7 +530,7 @@ index 00000000..f488b972
 +  return data.balances.reduce((sum, asset) => sum + Number(asset.amount || 0) * asset.price, 0);
 +}
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
-index 93e24b38..1f0e087f 100644
+index 93e24b38..aa645cc3 100644
 --- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
 +++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
 @@ -2,2 +2,2 @@ import { TrackScreen } from "@shared/analytics-react";
@@ -552,29 +552,29 @@ index 93e24b38..1f0e087f 100644
 +        onEdit={() => demoEditor.current?.openEditor()}
 +      />,
 +    );
-@@ -163,0 +175,21 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
-+        <Pressable
-+          testID="demo-wallet-edit-button"
-+          accessibilityRole="button"
-+          accessibilityLabel="Edit demo wallet"
-+          onPress={() => demoEditor.current?.openEditor()}
-+          onLongPress={() => demoEditor.current?.openEditor()}
-+          delayLongPress={500}
-+          style={{
-+            position: "absolute",
-+            right: 16,
-+            bottom: 24,
-+            zIndex: 100,
-+            elevation: 12,
-+            backgroundColor: "#316bff",
-+            borderRadius: 24,
-+            paddingHorizontal: 20,
-+            paddingVertical: 14,
-+          }}
-+        >
-+          <Text style={{ color: "white", fontWeight: "700", fontSize: 16 }}>Edit</Text>
-+        </Pressable>
-@@ -164,0 +197 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
+@@ -164,0 +176,23 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++      <Pressable
++        testID="demo-wallet-edit-button"
++        accessibilityRole="button"
++        accessibilityLabel="Edit balances"
++        onPress={() => demoEditor.current?.openEditor()}
++        onLongPress={() => demoEditor.current?.openEditor()}
++        delayLongPress={500}
++        hitSlop={12}
++        style={{
++          position: "absolute",
++          top: 64,
++          right: 16,
++          zIndex: 999,
++          elevation: 24,
++          backgroundColor: "#316bff",
++          borderRadius: 24,
++          paddingHorizontal: 20,
++          paddingVertical: 14,
++        }}
++      >
++        <Text style={{ color: "white", fontWeight: "700", fontSize: 16 }}>Edit balances</Text>
++      </Pressable>
 +      <DemoPortfolioEditor ref={demoEditor} />
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
 index cef5b07e..ed126249 100644
