@@ -33,6 +33,8 @@ public class HomeFragment extends Fragment {
     private TextView collectionTab;
     private LinearLayout tokensContentContainer;
     private LinearLayout collectionsContentContainer;
+    private TextView homeBtcAmount;
+    private TextView homeBtcValue;
     private boolean isBalanceHidden = false; // Track balance visibility state
     private final Handler priceHandler = new Handler(Looper.getMainLooper());
     private final Runnable priceRefresh = new Runnable() {
@@ -81,6 +83,8 @@ public class HomeFragment extends Fragment {
         tokensTab = view.findViewById(R.id.tokens_tab);
         collectionTab = view.findViewById(R.id.collection_tab);
         tokensContentContainer = view.findViewById(R.id.tokens_content_container);
+        homeBtcAmount = view.findViewById(R.id.home_btc_amount);
+        homeBtcValue = view.findViewById(R.id.home_btc_value);
         addDemoAssetRow("Ethereum on Base", "ETH (Base)", R.drawable.ic_base, R.id.assestBase, 2);
         addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
@@ -285,6 +289,14 @@ public class HomeFragment extends Fragment {
     }
 
     private void updateBalanceVisibility() {
+        if (!isAdded()) return;
+        WalletPrefs prefs = new WalletPrefs(requireContext());
+        if (homeBtcAmount != null) {
+            homeBtcAmount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(0));
+        }
+        if (homeBtcValue != null) {
+            homeBtcValue.setText(isBalanceHidden ? "****" : prefs.getTokenValue(0));
+        }
         if (tokensContentContainer == null) return;
         LinearLayout[] assetLayouts = {
                 tokensContentContainer.findViewById(R.id.assestBitcoin),
@@ -295,7 +307,6 @@ public class HomeFragment extends Fragment {
                 tokensContentContainer.findViewById(R.id.assestSui),
                 tokensContentContainer.findViewById(R.id.assestUsdc)
         };
-        WalletPrefs prefs = new WalletPrefs(requireContext());
         for (int i = 0; i < assetLayouts.length; i++) {
             LinearLayout assetLayout = assetLayouts[i];
             if (assetLayout == null) continue;
