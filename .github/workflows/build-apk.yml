@@ -40,9 +40,8 @@ jobs:
           ./gradlew --no-daemon assembleDebug --stacktrace --info > /tmp/gradle-build.log 2>&1
           result=$?
           if [ "$result" -ne 0 ]; then
-            while IFS= read -r line; do
-              echo "::error title=Gradle build::${line}"
-            done < <(tail -n 100 /tmp/gradle-build.log)
+            details=$(tail -n 120 /tmp/gradle-build.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{ printf "%s%%0A", $0 }')
+            echo "::error title=Gradle build::${details}"
             exit "$result"
           fi
 
