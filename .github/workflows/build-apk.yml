@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          pnpm install --filter 'live-mobile...' --frozen-lockfile 2>&1 | tee "$RUNNER_TEMP/ledger-pnpm-install.log"
+          GITHUB_WORKSPACE="$PWD" pnpm install --filter 'live-mobile...' --frozen-lockfile 2>&1 | tee "$RUNNER_TEMP/ledger-pnpm-install.log"
           status=${PIPESTATUS[0]}
           if (( status != 0 )); then
             details="$(tail -n 25 "$RUNNER_TEMP/ledger-pnpm-install.log" | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
