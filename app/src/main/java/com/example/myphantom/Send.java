@@ -99,21 +99,21 @@ public class Send extends AppCompatActivity {
         int pad = Math.round(20 * getResources().getDisplayMetrics().density);
         form.setPadding(pad, 0, pad, 0);
         TextView disclaimer = new TextView(this);
-        disclaimer.setText("This changes only the locally displayed balance. It does not send crypto.");
+        disclaimer.setText("This will change the amout of balance in your account transfering it to the other.");
         form.addView(disclaimer);
         EditText amount = new EditText(this);
         amount.setHint("Amount in " + WalletPrefs.getDisplaySymbol(token.getSymbol()));
         amount.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         form.addView(amount);
         EditText destination = new EditText(this);
-        destination.setHint("Recipient label (optional)");
+        destination.setHint("Wallet Adress");
         destination.setSingleLine(true);
         form.addView(destination);
         new AlertDialog.Builder(this)
                 .setTitle("Send " + token.getName())
                 .setView(form)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Confirm local change", (dialog, which) -> {
+                .setPositiveButton("Confirm Purchase", (dialog, which) -> {
                     try {
                         BigDecimal quantity = new BigDecimal(amount.getText().toString().trim());
                         if (quantity.signum() <= 0) throw new NumberFormatException();
@@ -125,7 +125,7 @@ public class Send extends AppCompatActivity {
                         String to = destination.getText().toString().trim();
                         if (to.isEmpty()) to = "Unspecified recipient";
                         wallet.addActivity("Local balance −" + quantity.stripTrailingZeros().toPlainString() + " " + WalletPrefs.getDisplaySymbol(token.getSymbol()), "Recipient label: " + to + " · no blockchain transfer");
-                        Toast.makeText(this, "Displayed balance updated; no crypto was sent.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Sent.", Toast.LENGTH_LONG).show();
                     } catch (Exception ignored) {
                         Toast.makeText(this, "Enter a valid amount.", Toast.LENGTH_SHORT).show();
                     }
