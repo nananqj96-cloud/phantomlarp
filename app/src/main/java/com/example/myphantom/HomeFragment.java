@@ -67,15 +67,11 @@ public class HomeFragment extends Fragment {
         LinearLayout sendBtn = view.findViewById(R.id.sendbtn);
         LinearLayout buyBtn = view.findViewById(R.id.buybtn);
 
-        LinearLayout assetBitcoin = view.findViewById(R.id.assestBitcoin);
-        LinearLayout assetEthereum = view.findViewById(R.id.assestEthereum);
-        LinearLayout assetSolana = view.findViewById(R.id.assestSolana);
-        LinearLayout assetPolygon = view.findViewById(R.id.assestPolygon);
-        LinearLayout assetSui = view.findViewById(R.id.assestSui);
-
         tokensTab = view.findViewById(R.id.tokens_tab);
         collectionTab = view.findViewById(R.id.collection_tab);
         tokensContentContainer = view.findViewById(R.id.tokens_content_container);
+        addDemoAssetRow("Base", "BASE", R.drawable.ic_base, R.id.assestBase, 2);
+        addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
 
         // Apply press effects to buttons and tabs
@@ -114,6 +110,64 @@ public class HomeFragment extends Fragment {
         collectionOptions.setOnClickListener(v -> showCollectionOptionsMenu(v));
 
         return view;
+    }
+
+    private void addDemoAssetRow(String name, String symbol, int iconRes, int viewId, int index) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setId(viewId);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int pad = Math.round(16 * getResources().getDisplayMetrics().density);
+        row.setPadding(pad, pad, pad, pad);
+        row.setBackgroundResource(R.drawable.rounded_button_options);
+        android.widget.LinearLayout.LayoutParams rowParams = new android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowParams.bottomMargin = Math.round(8 * getResources().getDisplayMetrics().density);
+        rowParams.leftMargin = Math.round(4 * getResources().getDisplayMetrics().density);
+        rowParams.rightMargin = Math.round(4 * getResources().getDisplayMetrics().density);
+
+        ImageView icon = new ImageView(requireContext());
+        icon.setImageResource(iconRes);
+        row.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        LinearLayout labels = new LinearLayout(requireContext());
+        labels.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams labelsParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        labelsParams.leftMargin = dp(16);
+        TextView title = new TextView(requireContext());
+        title.setText(name);
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(16);
+        TextView amount = new TextView(requireContext());
+        amount.setText("0 " + symbol);
+        amount.setTextColor(Color.LTGRAY);
+        amount.setTextSize(14);
+        labels.addView(title);
+        labels.addView(amount);
+        row.addView(labels, labelsParams);
+
+        LinearLayout values = new LinearLayout(requireContext());
+        values.setOrientation(LinearLayout.VERTICAL);
+        values.setGravity(Gravity.END);
+        TextView total = new TextView(requireContext());
+        total.setText("$0.00");
+        total.setTextColor(Color.WHITE);
+        total.setTextSize(16);
+        TextView unit = new TextView(requireContext());
+        unit.setTextColor(Color.LTGRAY);
+        unit.setTextSize(14);
+        values.addView(total);
+        values.addView(unit);
+        row.addView(values);
+        if (index < 0 || index >= tokensContentContainer.getChildCount()) {
+            tokensContentContainer.addView(row, rowParams);
+        } else {
+            tokensContentContainer.addView(row, index, rowParams);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void selectTab(TextView selectedTab) {
@@ -191,9 +245,11 @@ public class HomeFragment extends Fragment {
         LinearLayout[] assetLayouts = {
                 tokensContentContainer.findViewById(R.id.assestBitcoin),
                 tokensContentContainer.findViewById(R.id.assestEthereum),
+                tokensContentContainer.findViewById(R.id.assestBase),
                 tokensContentContainer.findViewById(R.id.assestPolygon),
                 tokensContentContainer.findViewById(R.id.assestSolana),
-                tokensContentContainer.findViewById(R.id.assestSui)
+                tokensContentContainer.findViewById(R.id.assestSui),
+                tokensContentContainer.findViewById(R.id.assestUsdc)
         };
         WalletPrefs prefs = new WalletPrefs(requireContext());
         for (int i = 0; i < assetLayouts.length; i++) {
@@ -206,7 +262,7 @@ public class HomeFragment extends Fragment {
             TextView secondaryValue = (TextView) rightColumn.getChildAt(1);
             amount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(i));
             value.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
-            secondaryValue.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
+            secondaryValue.setText(isBalanceHidden ? "****" : prefs.getTokenUnitPrice(i));
         }
     }
 

@@ -1,0 +1,4 @@
+<resources>
+    <item name="assestBase" type="id" />
+    <item name="assestUsdc" type="id" />
+</resources>

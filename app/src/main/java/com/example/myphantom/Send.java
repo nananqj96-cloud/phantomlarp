@@ -3,6 +3,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.text.InputType;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+
+import java.math.BigDecimal;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -86,6 +93,46 @@ public class Send extends AppCompatActivity {
         });
     }
 
+    private void showDemoSendDialog(Token token) {
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(20 * getResources().getDisplayMetrics().density);
+        form.setPadding(pad, 0, pad, 0);
+        TextView disclaimer = new TextView(this);
+        disclaimer.setText("Demo only — this changes local balances and does not send crypto.");
+        form.addView(disclaimer);
+        EditText amount = new EditText(this);
+        amount.setHint("Amount in " + token.getSymbol());
+        amount.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        form.addView(amount);
+        EditText destination = new EditText(this);
+        destination.setHint("Recipient label (optional)");
+        destination.setSingleLine(true);
+        form.addView(destination);
+        new AlertDialog.Builder(this)
+                .setTitle("Send " + token.getName() + " (demo)")
+                .setView(form)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Send demo", (dialog, which) -> {
+                    try {
+                        BigDecimal quantity = new BigDecimal(amount.getText().toString().trim());
+                        if (quantity.signum() <= 0) throw new NumberFormatException();
+                        WalletPrefs wallet = new WalletPrefs(this);
+                        if (!wallet.adjustTokenAmount(token.getSymbol(), quantity.negate())) {
+                            Toast.makeText(this, "Not enough demo " + token.getSymbol() + ". Set the balance in Edit Wallet.", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        String to = destination.getText().toString().trim();
+                        if (to.isEmpty()) to = "Demo recipient";
+                        wallet.addActivity("Sent " + quantity.stripTrailingZeros().toPlainString() + " " + token.getSymbol(), "To " + to);
+                        Toast.makeText(this, "Demo send complete — no real crypto was sent.", Toast.LENGTH_LONG).show();
+                    } catch (Exception ignored) {
+                        Toast.makeText(this, "Enter a valid amount.", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
     private void initializeData() {
         tokenList = new ArrayList<>();
         filteredTokenList = new ArrayList<>();
@@ -96,6 +143,7 @@ public class Send extends AppCompatActivity {
         tokenList.add(new Token("Sui", "SUI", "0x4827...c2b3", "ic_sui"));
         tokenList.add(new Token("Polygon", "POL", "0x26b9...9f8A", "ic_polygon"));
         tokenList.add(new Token("Bitcoin", "BTC", "bc1q...uygr", "ic_bitcoin"));
+        tokenList.add(new Token("USD Coin", "USDC", "Demo balance", "ic_usdc"));
 
         filteredTokenList.addAll(tokenList);
     }
@@ -160,7 +208,9 @@ public class Send extends AppCompatActivity {
         public void onBindViewHolder(@NonNull TokenViewHolder holder, int position) {
             Token token = tokens.get(position);
             holder.nameTextView.setText(token.getName());
-            holder.addressTextView.setText(token.getAddress());
+            holder.addressTextView.setText("Balance " + new WalletPrefs(context).getTokenAmount(
+                    Math.max(0, WalletPrefs.getIndex(token.getSymbol()))));
+            holder.itemView.setOnClickListener(v -> ((Send) context).showDemoSendDialog(token));
 
             int resId = context.getResources().getIdentifier(token.getIconName(), "drawable", context.getPackageName());
             holder.tokenIcon.setImageResource(resId != 0 ? resId : R.drawable.ic_no_nfts);

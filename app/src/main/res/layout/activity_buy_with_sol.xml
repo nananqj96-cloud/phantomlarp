@@ -120,7 +120,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="UPI via Onmeta"
+                    android:text="Demo purchase · no payment required"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:layout_marginStart="10dp"
@@ -328,6 +328,23 @@
                     android:clickable="true"
                     android:focusable="true" />
             </GridLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Demo only — no live prices, payment or real SOL transfer."
+                android:textColor="#AAAAAA"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:padding="12dp" />
+
+            <Button
+                android:id="@+id/add_demo_sol_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add demo SOL"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#6F5BFF" />
         </LinearLayout>
     </ScrollView>
 </RelativeLayout>

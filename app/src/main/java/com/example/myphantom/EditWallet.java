@@ -4,11 +4,12 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.ViewGroup;
-import android.view.Window;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,18 +17,21 @@ import androidx.appcompat.app.AppCompatActivity;
 
 /** Hidden editor for the static demo wallet UI. */
 public class EditWallet extends AppCompatActivity {
-    private final EditText[] tokenAmounts = new EditText[5];
-    private final EditText[] tokenValues = new EditText[5];
+    private EditText amountField;
     private EditText accountName;
     private EditText username;
     private EditText welcomeName;
     private EditText activityRows;
+    private TextView amountSummary;
+    private Spinner coinPicker;
     private WalletPrefs prefs;
+    private String[] symbols;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = new WalletPrefs(this);
+        symbols = WalletPrefs.getSymbols();
         getWindow().setNavigationBarColor(Color.rgb(28, 28, 28));
         getWindow().setStatusBarColor(Color.rgb(18, 18, 18));
 
@@ -39,24 +43,58 @@ public class EditWallet extends AppCompatActivity {
         page.setPadding(dp(20), dp(18), dp(20), dp(28));
         scroll.addView(page);
 
-        TextView title = label("Edit Wallet", 24, true);
-        page.addView(title, matchWrap());
-        TextView note = label("Demo display settings · saved on this device", 13, false);
+        page.addView(label("Edit Wallet", 24, true), matchWrap());
+        TextView note = label("Demo balances only · saved on this device", 13, false);
         note.setTextColor(Color.LTGRAY);
         addGap(page, 6);
         page.addView(note, matchWrap());
+
+        addSection(page, "SET A COIN BALANCE");
+        String[] names = WalletPrefs.getNames();
+        String[] choices = new String[symbols.length];
+        for (int i = 0; i < symbols.length; i++) choices[i] = names[i] + " (" + symbols[i] + ")";
+        coinPicker = new Spinner(this);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, choices) {
+            @Override public android.view.View getView(int position, android.view.View convertView, ViewGroup parent) {
+                TextView text = (TextView) super.getView(position, convertView, parent);
+                text.setTextColor(Color.WHITE);
+                text.setPadding(dp(12), dp(8), dp(12), dp(8));
+                return text;
+            }
+            @Override public android.view.View getDropDownView(int position, android.view.View convertView, ViewGroup parent) {
+                TextView text = (TextView) super.getDropDownView(position, convertView, parent);
+                text.setTextColor(Color.WHITE);
+                text.setBackgroundColor(Color.rgb(43, 43, 43));
+                text.setPadding(dp(12), dp(12), dp(12), dp(12));
+                return text;
+            }
+        };
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        coinPicker.setAdapter(adapter);
+        coinPicker.setBackgroundColor(Color.rgb(43, 43, 43));
+        page.addView(coinPicker, matchWidth());
+
+        amountField = addField(page, "Amount you have (e.g. 999)", "0", true);
+        amountSummary = label("", 13, false);
+        amountSummary.setTextColor(Color.LTGRAY);
+        page.addView(amountSummary, matchWrap());
+        Button saveAmount = button("Save coin amount");
+        LinearLayout.LayoutParams saveAmountParams = matchWidth();
+        saveAmountParams.topMargin = dp(8);
+        page.addView(saveAmount, saveAmountParams);
+        saveAmount.setOnClickListener(v -> saveSelectedAmount());
+
+        coinPicker.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(android.widget.AdapterView<?> parent, android.view.View view, int position, long id) {
+                loadSelectedAmount();
+            }
+            @Override public void onNothingSelected(android.widget.AdapterView<?> parent) { }
+        });
 
         addSection(page, "ACCOUNT");
         accountName = addField(page, "Account name", prefs.getAccountName(), false);
         username = addField(page, "Username / handle", prefs.getUsername(), false);
         welcomeName = addField(page, "Welcome name", prefs.getWelcomeName(), false);
-
-        addSection(page, "TOKEN BALANCES & VALUES");
-        String[] symbols = WalletPrefs.getSymbols();
-        for (int i = 0; i < symbols.length; i++) {
-            tokenAmounts[i] = addField(page, symbols[i] + " amount", prefs.getTokenAmount(i).replace(" " + symbols[i], ""), true);
-            tokenValues[i] = addField(page, symbols[i] + " displayed value", prefs.getTokenValue(i).replace("$", ""), true);
-        }
 
         addSection(page, "RECENT ACTIVITY");
         TextView help = label("One row per line: Title | Subtitle | Timestamp. Leave blank for no activity.", 13, false);
@@ -66,37 +104,62 @@ public class EditWallet extends AppCompatActivity {
         activityRows.setMinLines(4);
         activityRows.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
 
-        Button save = button("Save changes");
-        save.setOnClickListener(v -> saveAndClose());
-        page.addView(save, matchWidth());
+        Button saveOther = button("Save account and activity");
+        LinearLayout.LayoutParams saveOtherParams = matchWidth();
+        saveOtherParams.topMargin = dp(8);
+        page.addView(saveOther, saveOtherParams);
+        saveOther.setOnClickListener(v -> {
+            saveSelectedAmount();
+            prefs.setAccountName(accountName.getText().toString().trim());
+            prefs.setUsername(username.getText().toString().trim());
+            prefs.setWelcomeName(welcomeName.getText().toString().trim());
+            prefs.setActivityText(activityRows.getText().toString().trim());
+            Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
+            finish();
+        });
+
         Button reset = button("Reset to defaults");
+        LinearLayout.LayoutParams resetParams = matchWidth();
+        resetParams.topMargin = dp(10);
+        page.addView(reset, resetParams);
         reset.setOnClickListener(v -> {
             prefs.reset();
             Toast.makeText(this, "Demo wallet reset", Toast.LENGTH_SHORT).show();
             finish();
         });
-        LinearLayout.LayoutParams resetParams = matchWidth();
-        resetParams.topMargin = dp(10);
-        page.addView(reset, resetParams);
 
         setContentView(scroll);
     }
 
-    private void saveAndClose() {
-        prefs.setAccountName(accountName.getText().toString().trim());
-        prefs.setUsername(username.getText().toString().trim());
-        prefs.setWelcomeName(welcomeName.getText().toString().trim());
-        for (int i = 0; i < tokenAmounts.length; i++) {
-            String amount = tokenAmounts[i].getText().toString().trim();
-            String value = tokenValues[i].getText().toString().trim();
-            String symbol = WalletPrefs.getSymbols()[i];
-            if (!amount.isEmpty() && !amount.toUpperCase().contains(symbol)) amount += " " + symbol;
-            if (!value.isEmpty() && !value.startsWith("$")) value = "$" + value;
-            prefs.setToken(i, amount, value);
+    private void loadSelectedAmount() {
+        if (amountField == null || coinPicker == null) return;
+        String symbol = selectedSymbol();
+        amountField.setText(prefs.getTokenQuantity(symbol));
+        updateAmountSummary();
+    }
+
+    private String selectedSymbol() {
+        int position = coinPicker == null ? 0 : coinPicker.getSelectedItemPosition();
+        return symbols[Math.max(0, Math.min(position, symbols.length - 1))];
+    }
+
+    private void updateAmountSummary() {
+        String symbol = selectedSymbol();
+        int index = WalletPrefs.getIndex(symbol);
+        String usd = index < 0 ? "$0.00" : prefs.getTokenValue(index);
+        amountSummary.setText("Current: " + prefs.getTokenAmount(index) + "  ·  demo value " + usd);
+    }
+
+    private boolean saveSelectedAmount() {
+        String symbol = selectedSymbol();
+        String quantity = amountField.getText().toString().trim();
+        if (!prefs.setTokenAmount(symbol, quantity.isEmpty() ? "0" : quantity)) {
+            Toast.makeText(this, "Enter a valid amount", Toast.LENGTH_SHORT).show();
+            return false;
         }
-        prefs.setActivityText(activityRows.getText().toString().trim());
-        Toast.makeText(this, "Changes saved", Toast.LENGTH_SHORT).show();
-        finish();
+        updateAmountSummary();
+        Toast.makeText(this, symbol + " balance saved", Toast.LENGTH_SHORT).show();
+        return true;
     }
 
     private void addSection(LinearLayout parent, String text) {
@@ -118,7 +181,7 @@ public class EditWallet extends AppCompatActivity {
         field.setTextSize(15);
         field.setPadding(dp(12), dp(10), dp(12), dp(10));
         field.setBackgroundColor(Color.rgb(43, 43, 43));
-        if (decimal) field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        if (decimal) field.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         LinearLayout.LayoutParams params = matchWidth();
         params.bottomMargin = dp(8);
         parent.addView(field, params);

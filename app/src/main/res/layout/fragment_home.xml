@@ -128,7 +128,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Add Solana (SOL) to your wallet to get started"
+                        android:text="Demo wallet ready. Hold 2 seconds to edit; values are illustrative."
                         android:textColor="#AAAAAA"
                         android:textSize="14sp"
                         android:gravity="center"
@@ -139,7 +139,7 @@
                         android:id="@+id/buysolwithcashbtn"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Buy SOL with cash"
+                        android:text="Add demo SOL"
                         android:textColor="#000000"
                         android:textStyle="bold"
                         android:fontFamily="@font/myfont"
