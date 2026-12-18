@@ -1,11 +1,11 @@
 diff --git a/apps/ledger-live-mobile/.env b/apps/ledger-live-mobile/.env
 new file mode 100644
-index 00000000..7e5c6f34
+index 00000000..ce678f51
 --- /dev/null
 +++ b/apps/ledger-live-mobile/.env
 @@ -0,0 +1,4 @@
 +DEMO_PORTFOLIO=true
-+APP_NAME="Ledger Wallet Demo"
++APP_NAME="Ledger"
 +BRAZE_ANDROID_API_KEY="68278ab6-c8b3-415e-8ba8-dae96c83d6ff"
 +BRAZE_CUSTOM_ENDPOINT="sdk.fra-02.braze.eu"
 diff --git a/apps/ledger-live-mobile/android/app/build.gradle b/apps/ledger-live-mobile/android/app/build.gradle
@@ -324,11 +324,12 @@ index 00000000..37b6dd2e
 +});
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx
 new file mode 100644
-index 00000000..658ac236
+index 00000000..906f4efd
 --- /dev/null
 +++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/DemoPortfolioSection.tsx
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,108 @@
 +import React, { useMemo } from "react";
++import { Pressable } from "react-native";
 +import { Box, Text } from "@ledgerhq/lumen-ui-rnative";
 +import { useTheme } from "@ledgerhq/lumen-ui-rnative/styles";
 +import { getDemoPortfolioTotal, useDemoPortfolioData } from "./demoPortfolioStore";
@@ -337,81 +338,102 @@ index 00000000..658ac236
 +  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 +
 +/** Local-only sample holdings displayed within Ledger's native portfolio flow. */
-+export default function DemoPortfolioSection() {
++export default function DemoPortfolioSection({ onEdit }: { onEdit: () => void }) {
 +  const data = useDemoPortfolioData();
 +  const { theme } = useTheme();
 +  const total = useMemo(() => getDemoPortfolioTotal(data), [data]);
 +
 +  return (
-+    <Box
++    <Pressable
 +      testID="local-demo-portfolio"
-+      style={{ backgroundColor: theme.colors.bg.mutedTransparent, borderRadius: 24, padding: 16 }}
-+      lx={{ marginHorizontal: "s16", marginTop: "s16", marginBottom: "s20", gap: "s12" }}
++      delayLongPress={600}
++      onLongPress={onEdit}
++      accessibilityHint="Hold this card or tap Edit to change balances."
 +    >
-+      <Box lx={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-+        <Box lx={{ gap: "s4" }}>
-+          <Text
-+            typography="body2"
-+            lx={{ color: "base" }}
-+            style={{ fontWeight: "700", letterSpacing: 1 }}
-+          >
-+            WALLET · LOCAL DEMO
-+          </Text>
-+          <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
-+            {data.accountName}
-+          </Text>
-+        </Box>
-+        <Text typography="body2" lx={{ color: "base" }}>
-+          {data.username}
-+        </Text>
-+      </Box>
-+      <Box lx={{ gap: "s4" }}>
-+        <Text typography="heading1SemiBold" lx={{ color: "base" }}>
-+          {money(total)}
-+        </Text>
-+        <Text typography="body2" lx={{ color: "base" }}>
-+          Sample values · stored on this device
-+        </Text>
-+      </Box>
-+      <Box lx={{ gap: "s8" }}>
-+        {data.balances.map(asset => (
-+          <Box
-+            key={asset.symbol}
-+            lx={{ flexDirection: "row", alignItems: "center", gap: "s12", minHeight: "s48" }}
-+          >
-+            <Box
-+              style={{ backgroundColor: theme.colors.bg.mutedTransparentPressed }}
-+              lx={{
-+                width: "s32",
-+                height: "s32",
-+                borderRadius: "full",
-+                alignItems: "center",
-+                justifyContent: "center",
-+              }}
-+            >
-+              <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "700" }}>
-+                {asset.symbol.slice(0, 1)}
-+              </Text>
-+            </Box>
-+            <Box lx={{ flex: 1, gap: "s2" }}>
-+              <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
-+                {asset.name}
-+              </Text>
-+              <Text typography="body2" lx={{ color: "base" }}>
-+                {asset.amount} {asset.symbol}
-+              </Text>
-+            </Box>
++      <Box
++        style={{ backgroundColor: theme.colors.bg.mutedTransparent, borderRadius: 24, padding: 16 }}
++        lx={{ marginHorizontal: "s16", marginTop: "s16", marginBottom: "s20", gap: "s12" }}
++      >
++        <Box lx={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
++          <Box lx={{ gap: "s4" }}>
 +            <Text
 +              typography="body2"
-+              lx={{ color: "base", textAlign: "right" }}
-+              style={{ fontWeight: "600" }}
++              lx={{ color: "base" }}
++              style={{ fontWeight: "700", letterSpacing: 1 }}
 +            >
-+              {money(Number(asset.amount || 0) * asset.price)}
++              WALLET · LOCAL DEMO
++            </Text>
++            <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
++              {data.accountName}
 +            </Text>
 +          </Box>
-+        ))}
++          <Pressable
++            accessibilityRole="button"
++            accessibilityLabel="Edit Ledger balances"
++            onPress={onEdit}
++            style={{
++              backgroundColor: theme.colors.bg.mutedTransparentPressed,
++              borderRadius: 12,
++              paddingHorizontal: 16,
++              paddingVertical: 10,
++            }}
++          >
++            <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "700" }}>
++              Edit
++            </Text>
++          </Pressable>
++        </Box>
++        <Box lx={{ gap: "s4" }}>
++          <Text typography="heading1SemiBold" lx={{ color: "base" }}>
++            {money(total)}
++          </Text>
++          <Text typography="body2" lx={{ color: "base" }}>
++            Sample values · stored on this device
++          </Text>
++          <Text typography="body2" lx={{ color: "base" }}>
++            Hold this card or tap Edit to change balances.
++          </Text>
++        </Box>
++        <Box lx={{ gap: "s8" }}>
++          {data.balances.map(asset => (
++            <Box
++              key={asset.symbol}
++              lx={{ flexDirection: "row", alignItems: "center", gap: "s12", minHeight: "s48" }}
++            >
++              <Box
++                style={{ backgroundColor: theme.colors.bg.mutedTransparentPressed }}
++                lx={{
++                  width: "s32",
++                  height: "s32",
++                  borderRadius: "full",
++                  alignItems: "center",
++                  justifyContent: "center",
++                }}
++              >
++                <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "700" }}>
++                  {asset.symbol.slice(0, 1)}
++                </Text>
++              </Box>
++              <Box lx={{ flex: 1, gap: "s2" }}>
++                <Text typography="body2" lx={{ color: "base" }} style={{ fontWeight: "600" }}>
++                  {asset.name}
++                </Text>
++                <Text typography="body2" lx={{ color: "base" }}>
++                  {asset.amount} {asset.symbol}
++                </Text>
++              </Box>
++              <Text
++                typography="body2"
++                lx={{ color: "base", textAlign: "right" }}
++                style={{ fontWeight: "600" }}
++              >
++                {money(Number(asset.amount || 0) * asset.price)}
++              </Text>
++            </Box>
++          ))}
++        </Box>
 +      </Box>
-+    </Box>
++    </Pressable>
 +  );
 +}
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/components/PortfolioBalanceSection/usePortfolioBalanceSectionViewModel.ts
@@ -495,46 +517,27 @@ index 00000000..f488b972
 +  return data.balances.reduce((sum, asset) => sum + Number(asset.amount || 0) * asset.price, 0);
 +}
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
-index 93e24b38..f824ca75 100644
+index 93e24b38..140ad9c3 100644
 --- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
 +++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
 @@ -2 +2 @@ import { TrackScreen } from "@shared/analytics-react";
 -import React, { useMemo } from "react";
-+import React, { useEffect, useMemo, useRef } from "react";
++import React, { useMemo, useRef } from "react";
 @@ -40,0 +41,4 @@ import { Box } from "@ledgerhq/native-ui";
 +import DemoPortfolioSection from "../../components/DemoPortfolioSection";
 +import DemoPortfolioEditor, {
 +  DemoPortfolioEditorHandle,
 +} from "../../components/DemoPortfolioEditor";
-@@ -63,0 +68,16 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
+@@ -63,0 +68 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
 +  const demoEditor = useRef<DemoPortfolioEditorHandle>(null);
-+  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-+  const beginPortfolioHold = () => {
-+    if (holdTimer.current) clearTimeout(holdTimer.current);
-+    holdTimer.current = setTimeout(() => demoEditor.current?.openEditor(), 2_000);
-+  };
-+  const endPortfolioHold = () => {
-+    if (holdTimer.current) clearTimeout(holdTimer.current);
-+    holdTimer.current = null;
-+  };
-+  useEffect(
-+    () => () => {
-+      if (holdTimer.current) clearTimeout(holdTimer.current);
-+    },
-+    [],
-+  );
-@@ -100,0 +121 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
-+    sections.push(<DemoPortfolioSection key="localDemoPortfolio" />);
-@@ -152 +173,7 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
--      <Animated.View testID="portfolio-screen" style={{ flex: 1 }}>
-+      <Animated.View
-+        testID="portfolio-screen"
-+        style={{ flex: 1 }}
-+        onTouchStart={beginPortfolioHold}
-+        onTouchEnd={endPortfolioHold}
-+        onTouchCancel={endPortfolioHold}
-+      >
-@@ -164,0 +192 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
+@@ -100,0 +106,6 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++    sections.push(
++      <DemoPortfolioSection
++        key="localDemoPortfolio"
++        onEdit={() => demoEditor.current?.openEditor()}
++      />,
++    );
+@@ -164,0 +176 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
 +      <DemoPortfolioEditor ref={demoEditor} />
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
 index cef5b07e..ed126249 100644

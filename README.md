@@ -1,8 +1,8 @@
-# Ledger Wallet Demo
+# Ledger
 
 This project builds the official Ledger Live Mobile React Native app from the pinned upstream `vendor/ledger-live` submodule. It uses Ledger's actual React Native screens, navigation, design system, assets, Expo autolinking, and Android project—not a Java/XML recreation. The former Phantom app module and its launcher artifact have been removed from this build.
 
-The app installs separately as `com.ledger.live.demo.debug`, skips onboarding, and opens the original wallet home screen. A local sample-holdings card uses Ledger's Lumen UI components and offers editable BTC, ETH, ETH-on-Base, POL, SOL, SUI, and USDC quantities with fixed sample USD prices. These display-only values are not Ledger accounts, synced balances, or live prices; changes are saved on-device. Hold anywhere on the home screen for two seconds to open the editor.
+The app installs separately as `com.ledger.live.demo.debug`, skips onboarding, and opens the original wallet home screen. A local sample-holdings card uses Ledger's Lumen UI components and offers editable BTC, ETH, ETH-on-Base, POL, SOL, SUI, and USDC quantities with fixed sample USD prices. These display-only values are not Ledger accounts, synced balances, or live prices; changes are saved on-device. Hold the local balances card, or tap its Edit button, to open the editor.
 
 Ledger Live source: <https://github.com/ledgerhq/ledger-live> (MIT; see `LICENSES/LedgerLive-MIT.txt`). This project is unofficial and is not affiliated with Ledger.
 
