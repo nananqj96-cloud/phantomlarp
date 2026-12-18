@@ -9,18 +9,12 @@ index 00000000..7e5c6f34
 +BRAZE_ANDROID_API_KEY="68278ab6-c8b3-415e-8ba8-dae96c83d6ff"
 +BRAZE_CUSTOM_ENDPOINT="sdk.fra-02.braze.eu"
 diff --git a/apps/ledger-live-mobile/android/app/build.gradle b/apps/ledger-live-mobile/android/app/build.gradle
-index 538c0f20..8e867f59 100644
+index 538c0f20..9d6d6d4e 100644
 --- a/apps/ledger-live-mobile/android/app/build.gradle
 +++ b/apps/ledger-live-mobile/android/app/build.gradle
-@@ -123 +123 @@ android {
--    namespace "com.ledger.live"
-+    namespace "com.ledger.live.demo"
 @@ -134 +134 @@ android {
 -        applicationId project.hasProperty('APP_IDENTIFIER') ? APP_IDENTIFIER : "com.ledger.live"
 +        applicationId project.hasProperty('APP_IDENTIFIER') ? APP_IDENTIFIER : "com.ledger.live.demo"
-@@ -140 +140 @@ android {
--        resValue "string", "build_config_package", "com.ledger.live"
-+        resValue "string", "build_config_package", "com.ledger.live.demo"
 diff --git a/apps/ledger-live-mobile/android/app/google-services.json b/apps/ledger-live-mobile/android/app/google-services.json
 index 8694913c..80fdd57a 100644
 --- a/apps/ledger-live-mobile/android/app/google-services.json
