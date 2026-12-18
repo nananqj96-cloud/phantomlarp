@@ -54,7 +54,7 @@ jobs:
 
       - name: Install Ledger Live workspace dependencies
         working-directory: vendor/ledger-live
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --filter 'live-mobile...' --frozen-lockfile
 
       - name: Build Ledger Mobile workspace packages
         working-directory: vendor/ledger-live

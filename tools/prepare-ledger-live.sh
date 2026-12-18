@@ -25,14 +25,14 @@ if [[ "${1:-}" == "--install" ]]; then
       echo "Ledger Live pins pnpm 12.23.0; Corepack resolved $pnpm_version." >&2
       exit 2
     fi
-    corepack pnpm install --frozen-lockfile
+    corepack pnpm install --filter 'live-mobile...' --frozen-lockfile
   elif command -v pnpm >/dev/null 2>&1; then
     pnpm_version="$(pnpm --version)"
     if [[ "$pnpm_version" != "12.23.0" ]]; then
       echo "Ledger Live pins pnpm 12.23.0; found $pnpm_version." >&2
       exit 2
     fi
-    pnpm install --frozen-lockfile
+    pnpm install --filter 'live-mobile...' --frozen-lockfile
   else
     echo "Install pnpm 12.23.0 (or enable Corepack), then rerun with --install." >&2
     exit 2
