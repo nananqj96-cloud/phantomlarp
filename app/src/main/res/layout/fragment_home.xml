@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#121212">
+
+    <LinearLayout
+        android:id="@+id/fixed_header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="5dp"
+        android:background="#121212"
+        android:elevation="8dp">
+
+        <ImageView
+            android:id="@+id/myprofilebtn"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_profile" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_marginStart="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/username_header"
+                android:text="\@USERNAME-HERE"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:fontFamily="@font/myfont" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/account_name_header"
+                android:text="Account 1"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/myfont" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/scanqr"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_scan"
+                app:tint="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/searchbtn"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/ic_search" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/nav_host_fragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/fixed_header_layout">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:background="#121212">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:layout_width="wrap_content"
+                    android:layout_height="180dp"
+                    android:padding="15dp"
+                    android:layout_gravity="center"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/loadinganim"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/rounded_card_dark"
+                    android:padding="24dp"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center_horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/welcome_name"
+                        android:text="Welcome,\n@ValuedLava90"
+                        android:textColor="#FFFFFF"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:fontFamily="@font/myfont" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Add Solana (SOL) to your wallet to get started"
+                        android:textColor="#AAAAAA"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/myfont" />
+
+                    <Button
+                        android:id="@+id/buysolwithcashbtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Buy SOL with cash"
+                        android:textColor="#000000"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/myfont"
+                        android:backgroundTint="#9D8DFF"
+                        android:layout_marginTop="20dp"
+                        android:paddingVertical="14dp"
+                        android:background="@drawable/rounded_button" />
+
+                    <Button
+                        android:id="@+id/transfercryptobtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Transfer crypto"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/myfont"
+                        android:backgroundTint="#2B2B2B"
+                        android:layout_marginTop="12dp"
+                        android:paddingVertical="14dp"
+                        android:background="@drawable/rounded_button_secondary" />
+                </LinearLayout>
+
+                <!-- Quick A  uuuctions Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:paddingHorizontal="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/receivebtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/action_card_bg"
+                        android:paddingVertical="8dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            app:tint="#B388FF"
+                            android:src="@drawable/ic_receive"
+                            android:padding="5dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Receive"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/myfont" />
+                    </LinearLayout>
+
+                    <!-- Send Button -->
+                    <LinearLayout
+                        android:id="@+id/sendbtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/action_card_bg"
+                        android:paddingVertical="8dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            app:tint="#B388FF"
+                            android:src="@drawable/ic_send"
+                            android:padding="5dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Send"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/myfont"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/swapbtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/action_card_bg"
+                        android:paddingVertical="8dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_swap"
+                            app:tint="#B388FF"
+                            android:padding="5dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Swap"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/myfont"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <!-- Buy Button -->
+                    <LinearLayout
+                        android:id="@+id/buybtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/action_card_bg"
+                        android:paddingVertical="8dp">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            app:tint="#B388FF"
+                            android:src="@drawable/ic_buy"
+                            android:padding="5dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Buy"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/myfont"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="48dp">
+
+                    <!-- Tabs Container -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/rounded_button_options"
+                        android:padding="8dp"
+                        android:layout_marginBottom="16dp"
+                        android:layout_marginHorizontal="10dp">
+
+                        <TextView
+                            android:id="@+id/tokens_tab"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="TOKENS"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/myfont"
+                            android:gravity="center"
+                            android:paddingVertical="8dp"
+                            android:background="@drawable/tab_selected_background" />
+
+                        <TextView
+                            android:id="@+id/collection_tab"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="COLLECTIONS"
+                            android:textColor="#AAAAAA"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/myfont"
+                            android:gravity="center"
+                            android:paddingVertical="8dp"
+                            android:background="@drawable/tab_unselected_background" />
+
+                        <ImageView
+                            android:id="@+id/collection_options"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_more"
+                            app:tint="#AAAAAA"
+                            android:layout_marginStart="8dp"
+                            android:layout_gravity="center_vertical"/>
+                    </LinearLayout>
+
+                    <!-- Content for Tokens Tab -->
+                    <LinearLayout
+                        android:id="@+id/tokens_content_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <!-- Bitcoin -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:id="@+id/assestBitcoin"
+                            android:background="@drawable/rounded_button_options"
+                            android:padding="16dp"
+                            android:backgroundTint="#2B2B2B"
+                            android:layout_marginBottom="8dp"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/ic_bitcoin" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Bitcoin"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 BTC"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Ethereum -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:id="@+id/assestEthereum"
+                            android:background="@drawable/rounded_button_options"
+                            android:padding="16dp"
+                            android:layout_marginBottom="8dp"
+                            android:backgroundTint="#2B2B2B"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/ic_eth" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+
+                                <TextView
+                                    android:text="Ethereum"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 ETH"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:text="$0.00"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Polygon -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/assestPolygon"
+                            android:orientation="horizontal"
+                            android:background="@drawable/rounded_button_options"
+                            android:padding="16dp"
+                            android:layout_marginBottom="8dp"
+                            android:backgroundTint="#2B2B2B"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/ic_polygon" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Polygon"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 POL"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="@drawable/rounded_button_options"
+                            android:padding="16dp"
+                            android:id="@+id/assestSolana"
+                            android:backgroundTint="#2B2B2B"
+                            android:layout_marginBottom="8dp"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                app:tint="#C9FFFFFF"
+                                android:src="@drawable/ic_solana" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Solana"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 SOL"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <!-- Sui -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="@drawable/rounded_button_options"
+                            android:padding="16dp"
+                            android:layout_marginBottom="8dp"
+                            android:id="@+id/assestSui"
+                            android:backgroundTint="#2B2B2B"
+                            android:gravity="center_vertical"
+                            android:layout_marginHorizontal="4dp">
+
+                            <ImageView
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/ic_sui" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sui"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 SUI"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content"
+                                android:gravity="end">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:fontFamily="@font/myfont" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="$0.00"
+                                    android:textColor="#AAAAAA"
+                                    android:textSize="14sp"
+                                    android:fontFamily="@font/myfont" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Content for Collections Tab (initially hidden) -->
+                    <LinearLayout
+                        android:id="@+id/collections_content_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingVertical="48dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
+                            android:src="@drawable/ic_no_nfts"
+                            app:tint="#AAAAAA"
+                            android:layout_marginBottom="16dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No NFTs yet"
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/myfont"
+                            android:layout_marginBottom="8dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Your NFTs will appear here."
+                            android:textColor="#AAAAAA"
+                            android:textSize="16sp"
+                            android:fontFamily="@font/myfont"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+</RelativeLayout>
