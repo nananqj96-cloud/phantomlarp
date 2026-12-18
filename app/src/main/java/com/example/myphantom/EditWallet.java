@@ -19,8 +19,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 /** Hidden editor for locally displayed account and balance values. */
 public class EditWallet extends AppCompatActivity {
-    public static final String EXTRA_SYMBOL = "edit_wallet_symbol";
-
     private EditText amountField;
     private EditText accountName;
     private EditText username;
@@ -75,8 +73,6 @@ public class EditWallet extends AppCompatActivity {
         };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         coinPicker.setAdapter(adapter);
-        int initialTokenIndex = WalletPrefs.getIndex(getIntent().getStringExtra(EXTRA_SYMBOL));
-        if (initialTokenIndex >= 0) coinPicker.setSelection(initialTokenIndex);
         coinPicker.setBackgroundColor(Color.rgb(43, 43, 43));
         page.addView(coinPicker, matchWidth());
 

@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -21,6 +20,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 
@@ -35,6 +39,7 @@ public class HomeFragment extends Fragment {
     private LinearLayout collectionsContentContainer;
     private TextView homeBtcAmount;
     private TextView homeBtcValue;
+    private TextView portfolioTotalValue;
     private boolean isBalanceHidden = false; // Track balance visibility state
     private final Handler priceHandler = new Handler(Looper.getMainLooper());
     private final Runnable priceRefresh = new Runnable() {
@@ -73,8 +78,6 @@ public class HomeFragment extends Fragment {
         ImageView searchBtn = view.findViewById(R.id.searchbtn);
         ImageView scanQr = view.findViewById(R.id.scanqr);
         ImageView myProfileBtn = view.findViewById(R.id.myprofilebtn);
-        Button buySolWithCashBtn = view.findViewById(R.id.buysolwithcashbtn);
-        Button transferCryptoBtn = view.findViewById(R.id.transfercryptobtn);
         LinearLayout swapBtn = view.findViewById(R.id.swapbtn);
         LinearLayout receiveBtn = view.findViewById(R.id.receivebtn);
         LinearLayout sendBtn = view.findViewById(R.id.sendbtn);
@@ -85,27 +88,16 @@ public class HomeFragment extends Fragment {
         tokensContentContainer = view.findViewById(R.id.tokens_content_container);
         homeBtcAmount = view.findViewById(R.id.home_btc_amount);
         homeBtcValue = view.findViewById(R.id.home_btc_value);
+        portfolioTotalValue = view.findViewById(R.id.portfolio_total_value);
         addDemoAssetRow("Ethereum on Base", "ETH (Base)", R.drawable.ic_base, R.id.assestBase, 2);
         addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
-
-        bindHoldToEdit(view.findViewById(R.id.home_btc_card), "BTC");
-        int[] assetRowIds = {
-                R.id.assestBitcoin, R.id.assestEthereum, R.id.assestBase,
-                R.id.assestPolygon, R.id.assestSolana, R.id.assestSui, R.id.assestUsdc
-        };
-        String[] assetSymbols = WalletPrefs.getSymbols();
-        for (int i = 0; i < assetRowIds.length; i++) {
-            bindHoldToEdit(tokensContentContainer.findViewById(assetRowIds[i]), assetSymbols[i]);
-        }
 
         // Apply press effects to buttons and tabs
         ViewUtils.addPressEffect(swapBtn);
         ViewUtils.addPressEffect(sendBtn);
         ViewUtils.addPressEffect(buyBtn);
         ViewUtils.addPressEffect(receiveBtn);
-        ViewUtils.addPressEffect(buySolWithCashBtn);
-        ViewUtils.addPressEffect(transferCryptoBtn);
         ViewUtils.addPressEffect(tokensTab);
         ViewUtils.addPressEffect(collectionTab);
 
@@ -117,8 +109,6 @@ public class HomeFragment extends Fragment {
         searchBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Search.class)));
         scanQr.setOnClickListener(v -> startActivity(new Intent(requireActivity(), ScanQr.class)));
         myProfileBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Profile.class)));
-        buySolWithCashBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), BuyWithSol.class)));
-        transferCryptoBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Receive.class)));
         receiveBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Receive.class)));
         sendBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Send.class)));
         buyBtn.setOnClickListener(v -> startActivity(new Intent(requireActivity(), Buy.class)));
@@ -191,16 +181,6 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    private void bindHoldToEdit(View target, String symbol) {
-        if (target == null) return;
-        target.setOnLongClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), EditWallet.class);
-            intent.putExtra(EditWallet.EXTRA_SYMBOL, symbol);
-            startActivity(intent);
-            return true;
-        });
-    }
-
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
@@ -240,14 +220,14 @@ public class HomeFragment extends Fragment {
     private void updateTabStatesAndContent(TextView selectedTab, LinearLayout newlyVisibleContent) {
         // Reset all tabs to unselected state
         tokensTab.setBackgroundResource(R.drawable.tab_unselected_background);
-        tokensTab.setTextColor(Color.parseColor("#AAAAAA"));
+        tokensTab.setTextColor(Color.parseColor("#828795"));
 
         collectionTab.setBackgroundResource(R.drawable.tab_unselected_background);
-        collectionTab.setTextColor(Color.parseColor("#AAAAAA"));
+        collectionTab.setTextColor(Color.parseColor("#828795"));
 
         // Set the selected tab's background and text color
         selectedTab.setBackgroundResource(R.drawable.tab_selected_background);
-        selectedTab.setTextColor(Color.WHITE);
+        selectedTab.setTextColor(Color.parseColor("#A6B1FF"));
 
         // Show newly visible content with fade-in animation
         newlyVisibleContent.setVisibility(View.VISIBLE);
@@ -278,10 +258,8 @@ public class HomeFragment extends Fragment {
         WalletPrefs prefs = new WalletPrefs(requireContext());
         TextView handle = root.findViewById(R.id.username_header);
         TextView account = root.findViewById(R.id.account_name_header);
-        TextView welcome = root.findViewById(R.id.welcome_name);
         if (handle != null) handle.setText(prefs.getUsername());
         if (account != null) account.setText(prefs.getAccountName());
-        if (welcome != null) welcome.setText("Welcome,\n" + prefs.getWelcomeName());
         updateBalanceVisibility();
         updateMarketStatus(root, prefs);
         MarketPrices.refresh(requireContext(), () -> {
@@ -311,6 +289,9 @@ public class HomeFragment extends Fragment {
     private void updateBalanceVisibility() {
         if (!isAdded()) return;
         WalletPrefs prefs = new WalletPrefs(requireContext());
+        if (portfolioTotalValue != null) {
+            portfolioTotalValue.setText(isBalanceHidden ? "****" : formatPortfolioTotal(prefs));
+        }
         if (homeBtcAmount != null) {
             homeBtcAmount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(0));
         }
@@ -339,6 +320,28 @@ public class HomeFragment extends Fragment {
             value.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
             secondaryValue.setText(isBalanceHidden ? "****" : prefs.getTokenUnitPrice(i));
         }
+    }
+
+    private String formatPortfolioTotal(WalletPrefs prefs) {
+        BigDecimal total = BigDecimal.ZERO;
+        boolean hasBalance = false;
+        boolean hasPrice = false;
+        boolean unpricedBalance = false;
+        for (String symbol : WalletPrefs.getSymbols()) {
+            BigDecimal quantity = new BigDecimal(prefs.getTokenQuantity(symbol));
+            if (quantity.signum() <= 0) continue;
+            hasBalance = true;
+            BigDecimal price = prefs.getMarketPrice(symbol);
+            if (price.signum() <= 0) {
+                unpricedBalance = true;
+            } else {
+                hasPrice = true;
+                total = total.add(quantity.multiply(price));
+            }
+        }
+        if (unpricedBalance || (hasBalance && !hasPrice)) return "—";
+        return NumberFormat.getCurrencyInstance(Locale.US)
+                .format(total.setScale(2, RoundingMode.HALF_UP));
     }
 
     private void showCollectionOptionsMenu(View anchorView) {

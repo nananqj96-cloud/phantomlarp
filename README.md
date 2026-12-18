@@ -1,10 +1,10 @@
-# Phantom demo app
+# Ledger Live-style Android demo
 
-A native Android UI clone based on [nakul9096/PhantomCloneApp](https://github.com/nakul9096/PhantomCloneApp). This is a UI-only demonstration: it does not connect to a wallet, hold funds, or perform cryptocurrency transactions.
+A native Android recreation of the Ledger Live mobile portfolio interface, adapted for this existing project. This is an unofficial UI-only demonstration: it does not connect to a Ledger device or wallet, hold funds, or perform cryptocurrency transactions. Portfolio values are local display amounts multiplied by live market quotes.
 
 ## Hidden demo editor
 
-On the Dashboard, press and hold anywhere for 2 seconds to open **Edit Wallet**. You can change the account name, username, welcome name, BTC/ETH/POL/SOL/SUI displayed amounts and values, and recent activity rows. Values are stored locally in Android SharedPreferences. Enter recent activity one row per line as:
+On the Dashboard, press and hold anywhere for 2 seconds to open **Edit Wallet**. You can change the account name, username, welcome name, BTC, ETH, ETH on Base, POL, SOL, SUI, and USDC display amounts, plus recent activity rows. Values are stored locally in Android SharedPreferences. Enter recent activity one row per line as:
 
 `Title | Subtitle | Timestamp`
 

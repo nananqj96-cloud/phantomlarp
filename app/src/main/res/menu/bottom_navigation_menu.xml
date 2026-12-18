@@ -4,11 +4,11 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="Home" />
+        android:title="Portfolio" />
     <item
         android:id="@+id/nav_feed"
         android:icon="@drawable/ic_feed"
-        android:title="Feed" />
+        android:title="Discover" />
     <item
         android:id="@+id/nav_trending"
         android:icon="@drawable/ic_swap"
@@ -16,9 +16,9 @@
     <item
         android:id="@+id/nav_history"
         android:icon="@drawable/ic_history"
-        android:title="History" />
+        android:title="Activity" />
     <item
         android:id="@+id/nav_search"
         android:icon="@drawable/ic_search"
-        android:title="Search" />
+        android:title="Market" />
 </menu>

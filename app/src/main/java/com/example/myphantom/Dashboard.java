@@ -53,12 +53,6 @@ public class Dashboard extends AppCompatActivity implements HomeFragment.OnFragm
     }
 
     @Override
-    protected void onPause() {
-        holdHandler.removeCallbacks(openEditor);
-        super.onPause();
-    }
-
-    @Override
     protected void onDestroy() {
         holdHandler.removeCallbacksAndMessages(null);
         super.onDestroy();
@@ -69,7 +63,8 @@ public class Dashboard extends AppCompatActivity implements HomeFragment.OnFragm
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
         Window window = getWindow();
-        window.setNavigationBarColor(Color.parseColor("#1C1C1C"));
+        window.setNavigationBarColor(Color.parseColor("#0D0F13"));
+        window.setStatusBarColor(Color.parseColor("#0D0F13"));
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         navHostFragment = findViewById(R.id.nav_host_fragment);
         bottomNavigationView.setOnItemSelectedListener(item -> {

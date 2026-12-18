@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#121212">
+    android:background="#0D0F13">
 
     <LinearLayout
         android:id="@+id/fixed_header_layout"
@@ -16,14 +16,14 @@
         android:paddingEnd="16dp"
         android:paddingTop="12dp"
         android:paddingBottom="5dp"
-        android:background="#121212"
-        android:elevation="8dp">
+        android:background="#0D0F13"
+        android:elevation="0dp">
 
         <ImageView
             android:id="@+id/myprofilebtn"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:padding="4dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="3dp"
             android:src="@drawable/ic_profile" />
 
         <LinearLayout
@@ -35,10 +35,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="LEDGER LIVE"
+                android:textColor="#A6B1FF"
+                android:textSize="10sp"
+                android:letterSpacing="0.12"
+                android:textStyle="bold"
+                android:fontFamily="@font/myfont" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:id="@+id/username_header"
                 android:text="\@USERNAME-HERE"
-                android:textColor="#CCCCCC"
-                android:textSize="14sp"
+                android:textColor="#969BA8"
+                android:textSize="12sp"
+                android:letterSpacing="0.02"
                 android:fontFamily="@font/myfont" />
 
             <TextView
@@ -46,8 +57,8 @@
                 android:layout_height="wrap_content"
                 android:id="@+id/account_name_header"
                 android:text="Account 1"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textColor="#F3F4F8"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 android:fontFamily="@font/myfont" />
         </LinearLayout>
@@ -61,17 +72,18 @@
 
             <ImageView
                 android:id="@+id/scanqr"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
                 android:src="@drawable/ic_scan"
-                app:tint="#FFFFFF" />
+                app:tint="#D5D8E1" />
 
             <ImageView
                 android:id="@+id/searchbtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginStart="16dp"
-                android:src="@drawable/ic_search" />
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="20dp"
+                android:src="@drawable/ic_search"
+                app:tint="#D5D8E1" />
         </LinearLayout>
     </LinearLayout>
 
@@ -85,7 +97,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
-            android:background="#121212">
+            android:background="#0D0F13">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -97,122 +109,97 @@
                 android:paddingEnd="16dp">
 
                 <LinearLayout
-                    android:id="@+id/home_btc_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:background="@drawable/rounded_card_dark"
-                    android:padding="18dp"
-                    android:layout_marginBottom="8dp">
-
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:contentDescription="Bitcoin"
-                        android:src="@drawable/ic_bitcoin" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Bitcoin"
-                            android:textColor="#AAAAAA"
-                            android:textSize="14sp"
-                            android:fontFamily="@font/myfont" />
-
-                        <TextView
-                            android:id="@+id/home_btc_amount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="0 BTC"
-                            android:textColor="#FFFFFF"
-                            android:textSize="23sp"
-                            android:textStyle="bold"
-                            android:fontFamily="@font/myfont" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/home_btc_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="$0.00"
-                        android:textColor="#FFFFFF"
-                        android:textSize="16sp"
-                        android:fontFamily="@font/myfont" />
-                </LinearLayout>
-
-                <com.airbnb.lottie.LottieAnimationView
-                    android:layout_width="wrap_content"
-                    android:layout_height="180dp"
-                    android:padding="15dp"
-                    android:layout_gravity="center"
-                    app:lottie_autoPlay="true"
-                    app:lottie_loop="true"
-                    app:lottie_rawRes="@raw/loadinganim"/>
-
-                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/rounded_card_dark"
-                    android:padding="24dp"
-                    android:layout_marginTop="24dp"
-                    android:gravity="center_horizontal">
+                    android:padding="20dp"
+                    android:layout_marginBottom="8dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/welcome_name"
-                        android:text="Welcome,\n@ValuedLava90"
-                        android:textColor="#FFFFFF"
-                        android:textSize="24sp"
+                        android:text="TOTAL PORTFOLIO VALUE"
+                        android:textColor="#A3A7B2"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.08"
+                        android:fontFamily="@font/myfont" />
+
+                    <TextView
+                        android:id="@+id/portfolio_total_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="$0.00"
+                        android:textColor="#F5F6FA"
+                        android:textSize="34sp"
                         android:textStyle="bold"
-                        android:gravity="center"
                         android:fontFamily="@font/myfont" />
 
                     <TextView
                         android:id="@+id/market_status"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
                         android:text="Fetching live prices · Wallet not connected"
-                        android:textColor="#AAAAAA"
-                        android:textSize="14sp"
-                        android:gravity="center"
-                        android:layout_marginTop="8dp"
+                        android:textColor="#8F95A3"
+                        android:textSize="12sp"
                         android:fontFamily="@font/myfont" />
 
-                    <Button
-                        android:id="@+id/buysolwithcashbtn"
+                    <View
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Buy SOL"
-                        android:textColor="#000000"
-                        android:textStyle="bold"
-                        android:fontFamily="@font/myfont"
-                        android:backgroundTint="#9D8DFF"
-                        android:layout_marginTop="20dp"
-                        android:paddingVertical="14dp"
-                        android:background="@drawable/rounded_button" />
+                        android:layout_height="1dp"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="#2A2D35" />
 
-                    <Button
-                        android:id="@+id/transfercryptobtn"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Transfer crypto"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        android:fontFamily="@font/myfont"
-                        android:backgroundTint="#2B2B2B"
-                        android:layout_marginTop="12dp"
-                        android:paddingVertical="14dp"
-                        android:background="@drawable/rounded_button_secondary" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:contentDescription="Bitcoin"
+                            android:src="@drawable/ic_bitcoin" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Bitcoin"
+                                android:textColor="#F5F6FA"
+                                android:textSize="15sp"
+                                android:fontFamily="@font/myfont" />
+
+                            <TextView
+                                android:id="@+id/home_btc_amount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="0 BTC"
+                                android:textColor="#A3A7B2"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/myfont" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/home_btc_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="$0.00"
+                            android:textColor="#F5F6FA"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/myfont" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- Quick A  uuuctions Section -->
@@ -220,7 +207,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="12dp"
                     android:gravity="center"
                     android:paddingHorizontal="4dp">
 
@@ -231,24 +218,25 @@
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/action_card_bg"
-                        android:paddingVertical="8dp"
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="4dp"
                         android:layout_marginEnd="8dp">
 
                         <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            app:tint="#B388FF"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ledger_action_circle"
+                            app:tint="#8493FF"
                             android:src="@drawable/ic_receive"
-                            android:padding="5dp" />
+                            android:padding="13dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="Receive"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#D7DAE2"
+                            android:textSize="13sp"
                             android:fontFamily="@font/myfont" />
                     </LinearLayout>
 
@@ -260,23 +248,24 @@
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/action_card_bg"
-                        android:paddingVertical="8dp"
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="4dp"
                         android:layout_marginEnd="8dp">
 
                         <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            app:tint="#B388FF"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ledger_action_circle"
+                            app:tint="#8493FF"
                             android:src="@drawable/ic_send"
-                            android:padding="5dp" />
+                            android:padding="13dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Send"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#D7DAE2"
+                            android:textSize="13sp"
                             android:fontFamily="@font/myfont"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
@@ -288,23 +277,24 @@
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/action_card_bg"
-                        android:paddingVertical="8dp"
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="4dp"
                         android:layout_marginEnd="8dp">
 
                         <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ledger_action_circle"
                             android:src="@drawable/ic_swap"
-                            app:tint="#B388FF"
-                            android:padding="5dp" />
+                            app:tint="#8493FF"
+                            android:padding="13dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Swap"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#D7DAE2"
+                            android:textSize="13sp"
                             android:fontFamily="@font/myfont"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
@@ -317,22 +307,23 @@
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:gravity="center"
-                        android:background="@drawable/action_card_bg"
-                        android:paddingVertical="8dp">
+                        android:background="@android:color/transparent"
+                        android:paddingVertical="4dp">
 
                         <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            app:tint="#B388FF"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/ledger_action_circle"
+                            app:tint="#8493FF"
                             android:src="@drawable/ic_buy"
-                            android:padding="5dp" />
+                            android:padding="13dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Buy"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp"
+                            android:textColor="#D7DAE2"
+                            android:textSize="13sp"
                             android:fontFamily="@font/myfont"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
@@ -343,8 +334,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginBottom="48dp">
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="28dp">
 
                     <!-- Tabs Container -->
                     <LinearLayout
@@ -361,7 +352,7 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:text="TOKENS"
+                            android:text="ASSETS"
                             android:textColor="#FFFFFF"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -375,7 +366,7 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
-                            android:text="COLLECTIONS"
+                            android:text="NFTS"
                             android:textColor="#AAAAAA"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -408,7 +399,6 @@
                             android:id="@+id/assestBitcoin"
                             android:background="@drawable/rounded_button_options"
                             android:padding="16dp"
-                            android:backgroundTint="#2B2B2B"
                             android:layout_marginBottom="8dp"
                             android:gravity="center_vertical"
                             android:layout_marginHorizontal="4dp">
@@ -475,7 +465,6 @@
                             android:background="@drawable/rounded_button_options"
                             android:padding="16dp"
                             android:layout_marginBottom="8dp"
-                            android:backgroundTint="#2B2B2B"
                             android:gravity="center_vertical"
                             android:layout_marginHorizontal="4dp">
 
@@ -541,7 +530,6 @@
                             android:background="@drawable/rounded_button_options"
                             android:padding="16dp"
                             android:layout_marginBottom="8dp"
-                            android:backgroundTint="#2B2B2B"
                             android:gravity="center_vertical"
                             android:layout_marginHorizontal="4dp">
 
@@ -605,7 +593,6 @@
                             android:background="@drawable/rounded_button_options"
                             android:padding="16dp"
                             android:id="@+id/assestSolana"
-                            android:backgroundTint="#2B2B2B"
                             android:layout_marginBottom="8dp"
                             android:gravity="center_vertical"
                             android:layout_marginHorizontal="4dp">
@@ -672,7 +659,6 @@
                             android:padding="16dp"
                             android:layout_marginBottom="8dp"
                             android:id="@+id/assestSui"
-                            android:backgroundTint="#2B2B2B"
                             android:gravity="center_vertical"
                             android:layout_marginHorizontal="4dp">
 
