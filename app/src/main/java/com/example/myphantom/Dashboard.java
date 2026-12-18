@@ -53,6 +53,12 @@ public class Dashboard extends AppCompatActivity implements HomeFragment.OnFragm
     }
 
     @Override
+    protected void onPause() {
+        holdHandler.removeCallbacks(openEditor);
+        super.onPause();
+    }
+
+    @Override
     protected void onDestroy() {
         holdHandler.removeCallbacksAndMessages(null);
         super.onDestroy();

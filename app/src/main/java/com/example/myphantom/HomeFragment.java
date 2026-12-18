@@ -89,6 +89,16 @@ public class HomeFragment extends Fragment {
         addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
 
+        bindHoldToEdit(view.findViewById(R.id.home_btc_card), "BTC");
+        int[] assetRowIds = {
+                R.id.assestBitcoin, R.id.assestEthereum, R.id.assestBase,
+                R.id.assestPolygon, R.id.assestSolana, R.id.assestSui, R.id.assestUsdc
+        };
+        String[] assetSymbols = WalletPrefs.getSymbols();
+        for (int i = 0; i < assetRowIds.length; i++) {
+            bindHoldToEdit(tokensContentContainer.findViewById(assetRowIds[i]), assetSymbols[i]);
+        }
+
         // Apply press effects to buttons and tabs
         ViewUtils.addPressEffect(swapBtn);
         ViewUtils.addPressEffect(sendBtn);
@@ -179,6 +189,16 @@ public class HomeFragment extends Fragment {
         } else {
             tokensContentContainer.addView(row, index, rowParams);
         }
+    }
+
+    private void bindHoldToEdit(View target, String symbol) {
+        if (target == null) return;
+        target.setOnLongClickListener(v -> {
+            Intent intent = new Intent(requireActivity(), EditWallet.class);
+            intent.putExtra(EditWallet.EXTRA_SYMBOL, symbol);
+            startActivity(intent);
+            return true;
+        });
     }
 
     private int dp(int value) {
