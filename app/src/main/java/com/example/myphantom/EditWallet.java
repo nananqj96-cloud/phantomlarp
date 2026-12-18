@@ -2,7 +2,9 @@ package com.example.myphantom;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -75,6 +77,10 @@ public class EditWallet extends AppCompatActivity {
         page.addView(coinPicker, matchWidth());
 
         amountField = addField(page, "Amount you have (e.g. 999)", "0", true);
+        bindAutoSave(amountField, () -> {
+            String amount = amountField.getText().toString().trim();
+            prefs.setTokenAmount(selectedSymbol(), amount.isEmpty() ? "0" : amount);
+        });
         amountSummary = label("", 13, false);
         amountSummary.setTextColor(Color.LTGRAY);
         page.addView(amountSummary, matchWrap());
@@ -95,6 +101,9 @@ public class EditWallet extends AppCompatActivity {
         accountName = addField(page, "Account name", prefs.getAccountName(), false);
         username = addField(page, "Username / handle", prefs.getUsername(), false);
         welcomeName = addField(page, "Welcome name", prefs.getWelcomeName(), false);
+        bindAutoSave(accountName, () -> prefs.setAccountName(accountName.getText().toString().trim()));
+        bindAutoSave(username, () -> prefs.setUsername(username.getText().toString().trim()));
+        bindAutoSave(welcomeName, () -> prefs.setWelcomeName(welcomeName.getText().toString().trim()));
 
         addSection(page, "RECENT ACTIVITY");
         TextView help = label("One row per line: Title | Subtitle | Timestamp. Leave blank for no activity.", 13, false);
@@ -103,6 +112,7 @@ public class EditWallet extends AppCompatActivity {
         activityRows = addField(page, "Activity rows", prefs.getActivityText(), false);
         activityRows.setMinLines(4);
         activityRows.setGravity(android.view.Gravity.TOP | android.view.Gravity.START);
+        bindAutoSave(activityRows, () -> prefs.setActivityText(activityRows.getText().toString().trim()));
 
         Button saveOther = button("Save account and activity");
         LinearLayout.LayoutParams saveOtherParams = matchWidth();
@@ -129,6 +139,14 @@ public class EditWallet extends AppCompatActivity {
         });
 
         setContentView(scroll);
+    }
+
+    private void bindAutoSave(EditText field, Runnable save) {
+        field.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable value) { save.run(); }
+        });
     }
 
     private void loadSelectedAmount() {
