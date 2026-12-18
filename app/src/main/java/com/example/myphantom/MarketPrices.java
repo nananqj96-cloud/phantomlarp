@@ -21,7 +21,7 @@ public final class MarketPrices {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final String API_URL = "https://api.coingecko.com/api/v3/simple/price"
             + "?ids=bitcoin,ethereum,polygon-ecosystem-token,solana,sui,usd-coin"
-            + "&vs_currencies=usd&include_last_updated_at=true";
+            + "&vs_currencies=usd&include_last_updated_at=true&include_24hr_change=true";
 
     private MarketPrices() { }
 
@@ -42,7 +42,7 @@ public final class MarketPrices {
                 connection.setConnectTimeout(10_000);
                 connection.setReadTimeout(10_000);
                 connection.setRequestProperty("Accept", "application/json");
-                connection.setRequestProperty("User-Agent", "Phantom-Android/1.0");
+                connection.setRequestProperty("User-Agent", "LedgerLive-Demo-Android/1.0");
                 int status = connection.getResponseCode();
                 if (status != HttpURLConnection.HTTP_OK) throw new IllegalStateException("Price service HTTP " + status);
                 StringBuilder body = new StringBuilder();
@@ -73,5 +73,7 @@ public final class MarketPrices {
         if (coin == null) return;
         double price = coin.optDouble("usd", Double.NaN);
         if (Double.isFinite(price) && price > 0) wallet.setMarketPrice(symbol, Double.toString(price));
+        double change = coin.optDouble("usd_24h_change", Double.NaN);
+        if (Double.isFinite(change)) wallet.setMarketChange(symbol, Double.toString(change));
     }
 }

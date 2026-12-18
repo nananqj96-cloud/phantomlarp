@@ -30,7 +30,7 @@ public final class WalletPrefs {
 
     public String getAccountName() { return prefs.getString(ACCOUNT, "Account 1"); }
     public void setAccountName(String value) { prefs.edit().putString(ACCOUNT, value).apply(); }
-    public String getUsername() { return prefs.getString(USERNAME, "@USERNAME-HERE"); }
+    public String getUsername() { return prefs.getString(USERNAME, "My portfolio"); }
     public void setUsername(String value) { prefs.edit().putString(USERNAME, value).apply(); }
     public String getWelcomeName() { return prefs.getString(WELCOME, "@ValuedLava90"); }
     public void setWelcomeName(String value) { prefs.edit().putString(WELCOME, value).apply(); }
@@ -103,6 +103,20 @@ public final class WalletPrefs {
     public void setMarketPrice(String symbol, String price) {
         int index = getIndex(symbol);
         if (index >= 0) prefs.edit().putString("market_price_" + SYMBOLS[index], price).apply();
+    }
+
+    public BigDecimal getMarketChange(String symbol) {
+        int index = getIndex(symbol);
+        if (index < 0) return null;
+        String value = prefs.getString("market_change_" + SYMBOLS[index], null);
+        if (value == null) return null;
+        try { return new BigDecimal(value); }
+        catch (NumberFormatException ignored) { return null; }
+    }
+
+    public void setMarketChange(String symbol, String changePercent) {
+        int index = getIndex(symbol);
+        if (index >= 0) prefs.edit().putString("market_change_" + SYMBOLS[index], changePercent).apply();
     }
 
     public long getPriceLastAttempt() { return prefs.getLong("market_price_last_attempt", 0L); }

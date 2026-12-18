@@ -40,6 +40,7 @@ public class HomeFragment extends Fragment {
     private TextView homeBtcAmount;
     private TextView homeBtcValue;
     private TextView portfolioTotalValue;
+    private TextView portfolioChange;
     private boolean isBalanceHidden = false; // Track balance visibility state
     private final Handler priceHandler = new Handler(Looper.getMainLooper());
     private final Runnable priceRefresh = new Runnable() {
@@ -89,6 +90,11 @@ public class HomeFragment extends Fragment {
         homeBtcAmount = view.findViewById(R.id.home_btc_amount);
         homeBtcValue = view.findViewById(R.id.home_btc_value);
         portfolioTotalValue = view.findViewById(R.id.portfolio_total_value);
+        portfolioChange = view.findViewById(R.id.portfolio_change);
+        portfolioTotalValue.setOnClickListener(v -> {
+            isBalanceHidden = !isBalanceHidden;
+            updateBalanceVisibility();
+        });
         addDemoAssetRow("Ethereum on Base", "ETH (Base)", R.drawable.ic_base, R.id.assestBase, 2);
         addDemoAssetRow("USD Coin", "USDC", R.drawable.ic_usdc, R.id.assestUsdc, -1);
         collectionsContentContainer = view.findViewById(R.id.collections_content_container);
@@ -132,23 +138,22 @@ public class HomeFragment extends Fragment {
         row.setId(viewId);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = Math.round(16 * getResources().getDisplayMetrics().density);
-        row.setPadding(pad, pad, pad, pad);
-        row.setBackgroundResource(R.drawable.rounded_button_options);
+        int horizontalPad = dp(4);
+        int verticalPad = dp(12);
+        row.setPadding(horizontalPad, verticalPad, horizontalPad, verticalPad);
+        row.setBackgroundColor(Color.TRANSPARENT);
         android.widget.LinearLayout.LayoutParams rowParams = new android.widget.LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rowParams.bottomMargin = Math.round(8 * getResources().getDisplayMetrics().density);
-        rowParams.leftMargin = Math.round(4 * getResources().getDisplayMetrics().density);
-        rowParams.rightMargin = Math.round(4 * getResources().getDisplayMetrics().density);
+        rowParams.bottomMargin = 0;
 
         ImageView icon = new ImageView(requireContext());
         icon.setImageResource(iconRes);
-        row.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        row.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         LinearLayout labels = new LinearLayout(requireContext());
         labels.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams labelsParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        labelsParams.leftMargin = dp(16);
+        labelsParams.leftMargin = dp(12);
         TextView title = new TextView(requireContext());
         title.setText(name);
         title.setTextColor(Color.WHITE);
@@ -298,6 +303,7 @@ public class HomeFragment extends Fragment {
         if (homeBtcValue != null) {
             homeBtcValue.setText(isBalanceHidden ? "****" : prefs.getTokenValue(0));
         }
+        updatePortfolioChange(prefs);
         if (tokensContentContainer == null) return;
         LinearLayout[] assetLayouts = {
                 tokensContentContainer.findViewById(R.id.assestBitcoin),
@@ -316,10 +322,62 @@ public class HomeFragment extends Fragment {
             TextView amount = (TextView) middleColumn.getChildAt(1);
             TextView value = (TextView) rightColumn.getChildAt(0);
             TextView secondaryValue = (TextView) rightColumn.getChildAt(1);
-            amount.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(i));
-            value.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
-            secondaryValue.setText(isBalanceHidden ? "****" : prefs.getTokenUnitPrice(i));
+            amount.setText(isBalanceHidden ? "****" : prefs.getTokenValue(i));
+            value.setText(isBalanceHidden ? "****" : prefs.getTokenAmount(i));
+            BigDecimal change = prefs.getMarketChange(WalletPrefs.getSymbols()[i]);
+            secondaryValue.setText(isBalanceHidden ? "****" : formatChange(change));
+            secondaryValue.setTextColor(isBalanceHidden || change == null
+                    ? Color.parseColor("#828795")
+                    : change.signum() >= 0 ? Color.parseColor("#65C995") : Color.parseColor("#F07878"));
         }
+    }
+
+    private void updatePortfolioChange(WalletPrefs prefs) {
+        if (portfolioChange == null) return;
+        if (isBalanceHidden) {
+            portfolioChange.setText("••••");
+            portfolioChange.setTextColor(Color.parseColor("#A3A7B2"));
+            return;
+        }
+        BigDecimal currentValue = BigDecimal.ZERO;
+        BigDecimal previousValue = BigDecimal.ZERO;
+        boolean hasBalance = false;
+        boolean unavailable = false;
+        BigDecimal hundred = new BigDecimal("100");
+        for (String symbol : WalletPrefs.getSymbols()) {
+            BigDecimal quantity = new BigDecimal(prefs.getTokenQuantity(symbol));
+            if (quantity.signum() <= 0) continue;
+            hasBalance = true;
+            BigDecimal price = prefs.getMarketPrice(symbol);
+            BigDecimal change = prefs.getMarketChange(symbol);
+            if (price.signum() <= 0 || change == null || hundred.add(change).signum() <= 0) {
+                unavailable = true;
+                continue;
+            }
+            currentValue = currentValue.add(quantity.multiply(price));
+            BigDecimal previousPrice = price.multiply(hundred)
+                    .divide(hundred.add(change), 16, RoundingMode.HALF_UP);
+            previousValue = previousValue.add(quantity.multiply(previousPrice));
+        }
+        if (!hasBalance || unavailable || previousValue.signum() <= 0) {
+            portfolioChange.setText("— · Today");
+            portfolioChange.setTextColor(Color.parseColor("#A3A7B2"));
+            return;
+        }
+        BigDecimal percent = currentValue.subtract(previousValue).multiply(hundred)
+                .divide(previousValue, 4, RoundingMode.HALF_UP);
+        portfolioChange.setText(formatChange(percent) + " · Today");
+        portfolioChange.setTextColor(percent.signum() >= 0
+                ? Color.parseColor("#65C995") : Color.parseColor("#F07878"));
+    }
+
+    private String formatChange(BigDecimal changePercent) {
+        if (changePercent == null) return "—";
+        NumberFormat format = NumberFormat.getPercentInstance(Locale.US);
+        format.setMinimumFractionDigits(2);
+        format.setMaximumFractionDigits(2);
+        String formatted = format.format(changePercent.divide(new BigDecimal("100"), 6, RoundingMode.HALF_UP));
+        return changePercent.signum() > 0 ? "+" + formatted : formatted;
     }
 
     private String formatPortfolioTotal(WalletPrefs prefs) {

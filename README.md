@@ -1,6 +1,6 @@
-# Ledger Live-style Android demo
+# Ledger Live Android UI port
 
-A native Android recreation of the Ledger Live mobile portfolio interface, adapted for this existing project. This is an unofficial UI-only demonstration: it does not connect to a Ledger device or wallet, hold funds, or perform cryptocurrency transactions. Portfolio values are local display amounts multiplied by live market quotes.
+A native Android port of the Ledger Live mobile portfolio interface and its wallet-screen interactions, implemented within this existing Android app. This is an unofficial UI port: it does not connect to a Ledger device or wallet, hold funds, or perform cryptocurrency transactions. Portfolio balances are local display amounts valued with live USD quotes; the overview and asset rows show live 24-hour changes when the market API provides them.
 
 ## Hidden demo editor
 
