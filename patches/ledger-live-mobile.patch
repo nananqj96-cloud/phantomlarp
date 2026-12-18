@@ -35,6 +35,19 @@ index dc3d930f..819c793c 100644
 +  // Demo wallet starts directly on Ledger's native wallet home.
 +  const goToOnboarding =
 +    !Config.DEMO_PORTFOLIO && !hasCompletedOnboarding && !Config.SKIP_ONBOARDING;
+diff --git a/apps/ledger-live-mobile/src/components/Web3AppWebview/WalletAPIWebview.tsx b/apps/ledger-live-mobile/src/components/Web3AppWebview/WalletAPIWebview.tsx
+index cce5bf00..f8b9f819 100644
+--- a/apps/ledger-live-mobile/src/components/Web3AppWebview/WalletAPIWebview.tsx
++++ b/apps/ledger-live-mobile/src/components/Web3AppWebview/WalletAPIWebview.tsx
+@@ -98 +98,7 @@ export const WalletAPIWebview = forwardRef<WebviewAPI, WebviewProps>(
+-    if (!!manifest.dapp && noAccounts && setCurrentAccountHistDb) {
++    // Demo mode can browse a dApp before an account is linked; signing still requires a real account.
++    if (
++      Config.DEMO_PORTFOLIO !== "true" &&
++      !!manifest.dapp &&
++      noAccounts &&
++      setCurrentAccountHistDb
++    ) {
 diff --git a/apps/ledger-live-mobile/src/locales/en/common.json b/apps/ledger-live-mobile/src/locales/en/common.json
 index 5ef61459..dda0ebc8 100644
 --- a/apps/ledger-live-mobile/src/locales/en/common.json
@@ -517,12 +530,14 @@ index 00000000..f488b972
 +  return data.balances.reduce((sum, asset) => sum + Number(asset.amount || 0) * asset.price, 0);
 +}
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
-index 93e24b38..140ad9c3 100644
+index 93e24b38..1f0e087f 100644
 --- a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
 +++ b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/index.tsx
-@@ -2 +2 @@ import { TrackScreen } from "@shared/analytics-react";
+@@ -2,2 +2,2 @@ import { TrackScreen } from "@shared/analytics-react";
 -import React, { useMemo } from "react";
+-import { Platform } from "react-native";
 +import React, { useMemo, useRef } from "react";
++import { Platform, Pressable, Text } from "react-native";
 @@ -40,0 +41,4 @@ import { Box } from "@ledgerhq/native-ui";
 +import DemoPortfolioSection from "../../components/DemoPortfolioSection";
 +import DemoPortfolioEditor, {
@@ -537,7 +552,29 @@ index 93e24b38..140ad9c3 100644
 +        onEdit={() => demoEditor.current?.openEditor()}
 +      />,
 +    );
-@@ -164,0 +176 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
+@@ -163,0 +175,21 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
++        <Pressable
++          testID="demo-wallet-edit-button"
++          accessibilityRole="button"
++          accessibilityLabel="Edit demo wallet"
++          onPress={() => demoEditor.current?.openEditor()}
++          onLongPress={() => demoEditor.current?.openEditor()}
++          delayLongPress={500}
++          style={{
++            position: "absolute",
++            right: 16,
++            bottom: 24,
++            zIndex: 100,
++            elevation: 12,
++            backgroundColor: "#316bff",
++            borderRadius: 24,
++            paddingHorizontal: 20,
++            paddingVertical: 14,
++          }}
++        >
++          <Text style={{ color: "white", fontWeight: "700", fontSize: 16 }}>Edit</Text>
++        </Pressable>
+@@ -164,0 +197 @@ export const PortfolioScreen = ({ navigation }: NavigationProps) => {
 +      <DemoPortfolioEditor ref={demoEditor} />
 diff --git a/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts b/apps/ledger-live-mobile/src/mvvm/features/Portfolio/screens/Portfolio/usePortfolioViewModel.ts
 index cef5b07e..ed126249 100644
