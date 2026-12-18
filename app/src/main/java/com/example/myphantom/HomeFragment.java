@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -32,6 +34,15 @@ public class HomeFragment extends Fragment {
     private LinearLayout tokensContentContainer;
     private LinearLayout collectionsContentContainer;
     private boolean isBalanceHidden = false; // Track balance visibility state
+    private final Handler priceHandler = new Handler(Looper.getMainLooper());
+    private final Runnable priceRefresh = new Runnable() {
+        @Override public void run() {
+            if (isAdded() && isResumed() && getView() != null) {
+                refreshEditableValues(getView());
+                priceHandler.postDelayed(this, 60_000L);
+            }
+        }
+    };
 
     public HomeFragment() {}
 
@@ -226,7 +237,17 @@ public class HomeFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (getView() != null) refreshEditableValues(getView());
+        if (getView() != null) {
+            refreshEditableValues(getView());
+            priceHandler.removeCallbacks(priceRefresh);
+            priceHandler.postDelayed(priceRefresh, 60_000L);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        priceHandler.removeCallbacks(priceRefresh);
+        super.onPause();
     }
 
     private void refreshEditableValues(View root) {
